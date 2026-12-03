@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMuseZing — What can Muse do for your business?</title>
+<meta name="description" content="A free tool for any business owner: find out what Muse can do for your business, design your first agent, and take the setup plan home. No account, no download.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <img src="assets/tbfa-logo-gold.png" alt="The Black Friday Agency" id="top-logo">
+    <div class="brand">A<span>Muse</span>Zing</div>
+    <nav>
+      <button type="button" data-nav="dashboard">Home</button>
+      <button type="button" data-nav="report">My report</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="page active" id="page-dashboard">
+  <div class="hero">
+    <div class="wrap">
+      <h1>What can <span>Muse</span> do for you?</h1>
+      <p>Find out in about 20 minutes — then design your first agent and take the plan home. Muse is Meta's personal AI agent. This tool shows what it actually did for real small businesses like yours.</p>
+      <p class="sub">Free. No account. No download. Your business details never leave your browser.</p>
+      <p style="margin-top:1.1rem"><button class="btn" id="btn-start" type="button">Start my visit</button>
+      <button class="btn secondary" id="btn-resume" type="button" style="display:none">Resume where I left off</button></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="steps" aria-label="How it works">
+      <div class="step"><strong>1 · Discover</strong><br>What Muse can do for your business</div>
+      <div class="arrow">→</div>
+      <div class="step"><strong>2 · Design</strong><br>Design your first agent</div>
+      <div class="arrow">→</div>
+      <div class="step"><strong>3 · Execute</strong><br>Your setup plan</div>
+      <div class="arrow">→</div>
+      <div class="step"><strong>Report</strong><br>One page, whole story</div>
+    </div>
+
+    <div class="roomgrid">
+      <div class="card roomcard">
+        <h3><span class="num">1</span> Discover</h3>
+        <p>What can Muse do for <em>your</em> business? Matched to real businesses like yours, with the evidence shown.</p>
+        <p class="status todo" id="status-r1">Not started</p>
+        <p class="hint">About 7 minutes</p>
+        <button class="btn small" type="button" data-open-room="1">Open Room 1</button>
+      </div>
+      <div class="card roomcard">
+        <h3><span class="num">2</span> Design</h3>
+        <p>Pick your top job and design your first agent the process-mapping way — inputs, steps, output, approvals.</p>
+        <p class="status todo" id="status-r2">Not started</p>
+        <p class="hint">About 8 minutes</p>
+        <button class="btn small" type="button" data-open-room="2">Open Room 2</button>
+      </div>
+      <div class="card roomcard">
+        <h3><span class="num">3</span> Execute</h3>
+        <p>The setup plan that runs the agent: what it watches, what it does, what it never does without you.</p>
+        <p class="status todo" id="status-r3">Not started</p>
+        <p class="hint">About 5 minutes</p>
+        <button class="btn small" type="button" data-open-room="3">Open Room 3</button>
+      </div>
+    </div>
+
+    <div class="examplebox">
+      <h3>See what "done" looks like — the grocer</h3>
+      <p><strong>Real reported case.</strong> Tom Mulholland runs a small grocery in Malvern, Iowa. His Muse turned catalogue photos into social ads in 15 minutes — work that used to take hours of typing. <a href="https://nypost.com/2026/09/29/tech/meta-releases-new-secret-weapon-muse-assistant-aimed-at-small-businesses/" target="_blank" rel="noopener">Source: New York Post, Sep 29, 2026</a></p>
+      <button class="btn small" type="button" id="btn-example">Open the grocer example</button>
+    </div>
+
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="btn secondary" type="button" id="btn-export">Save my work (.json)</button>
+      <button class="btn secondary" type="button" id="btn-import">Load saved work</button>
+      <input type="file" id="import-file" accept=".json,application/json" style="display:none">
+      <button class="btn ghost" type="button" id="btn-startover">Start over</button>
+    </div>
+
+    <p class="privacy">Your business details never leave your browser. There is no account, no tracking, and no email capture in this tool. Your work is saved on this device only, and you can delete it any time with Start over.</p>
+  </div>
+</section>
+
+<!-- ============ ROOM 1 ============ -->
+<section class="page" id="page-room1">
+  <div class="wrap">
+    <div class="wizardbar">
+      <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
+      <div class="progress"><i id="r1-progress" style="width:25%"></i></div>
+      <span class="hint" id="r1-step-label">Room 1 · Step 1 of 4</span>
+    </div>
+    <h2>Room 1 — Discover: what can Muse do for you?</h2>
+    <p class="hint">Every case below is a real, documented use of Muse, shown as reported — never as a promise about your business. Each card shows its evidence, in plain words, with the source linked.</p>
+
+    <div class="screen active" id="r1s1">
+      <h3>1 · Your business</h3>
+      <label for="biz-name">Business name <span class="hint">(optional)</span></label>
+      <input id="biz-name" type="text" placeholder="e.g. Mulholland Grocery" autocomplete="organization">
+      <label for="biz-industry">Your industry</label>
+      <div class="chips" id="industry-chips"></div>
+      <input id="biz-industry" type="text" placeholder="Type your industry, or pick a chip above" autocomplete="off">
+      <label for="biz-specialty">What do you specialize in? <span class="hint">(one line)</span></label>
+      <input id="biz-specialty" type="text" placeholder="e.g. A small-town grocery with a printed catalogue">
+      <div class="navrow">
+        <span></span>
+        <button class="btn" type="button" id="r1s1-next">Next: what eats your time →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r1s2">
+      <h3>2 · What eats your time?</h3>
+      <p>Pick up to 3. Or pick "Not sure" — that is a finding, not a failure, and you will still get matches.</p>
+      <div id="function-list"></div>
+      <label class="checkline"><input type="checkbox" id="func-notsure"> <span><strong>Not sure — show me everything</strong><br><small>See matches from all eight functions, ranked by evidence.</small></span></label>
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r1-back="1">← Back</button>
+        <button class="btn" type="button" id="r1s2-next">Next: see my matches →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r1s3">
+      <h3>3 · Your matches</h3>
+      <p>Star the cases that feel like your business. Stars shape your top 3 jobs on the next screen.</p>
+      <div id="r1-nocase"></div>
+      <div id="r1-matches"></div>
+      <div class="limitbox" id="r1-limits" style="display:none">
+        <h4>Honest limits — what Muse can't do (yet)</h4>
+        <div id="r1-limits-body"></div>
+      </div>
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r1-back="2">← Back</button>
+        <button class="btn" type="button" id="r1s3-next">Next: my top 3 Muse jobs →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r1s4">
+      <h3>4 · Your top 3 Muse jobs</h3>
+      <p>Confirm or reorder the list, write each job in your own words, and write how many hours each job takes you today. The hours are yours — the tool shows them next to the case's reported time. Any gap is your own arithmetic, never a promise.</p>
+      <div id="r1-jobs"></div>
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r1-back="3">← Back</button>
+        <button class="btn" type="button" id="r1s4-done">Done — go to Room 2 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROOM 2 ============ -->
+<section class="page" id="page-room2">
+  <div class="wrap">
+    <div class="wizardbar">
+      <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
+      <div class="progress"><i id="r2-progress" style="width:17%"></i></div>
+      <span class="hint" id="r2-step-label">Room 2 · Step 1 of 6</span>
+    </div>
+    <h2>Room 2 — Design: your first agent</h2>
+    <p class="hint">A job is a process, and a process can be mapped before anything is built. The agent is a decision support tool, not a decision-maker: it prepares, you decide.</p>
+
+    <div class="screen active" id="r2s1">
+      <h3>1 · Pick the job</h3>
+      <p>Your top-ranked job is already picked. Choose a different one, or type your own.</p>
+      <div id="r2-job-list"></div>
+      <label for="r2-job-custom">Or type a different job</label>
+      <input id="r2-job-custom" type="text" placeholder="e.g. Answer new-customer emails the same day">
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-nav="dashboard">← Dashboard</button>
+        <button class="btn" type="button" id="r2s1-next">Next: what goes in →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r2s2">
+      <h3>2 · What goes in</h3>
+      <p>Where does the information live, and what exactly is the agent given? If a step can't be described, the agent can't be built yet — say so here instead of papering over it.</p>
+      <div id="r2-inputs"></div>
+      <label for="r2-inputs-note">What exactly is the agent given?</label>
+      <textarea id="r2-inputs-note" placeholder="e.g. The catalogue photos and the words already in the catalogue — the agent uses only words already in the brief, and never invents a price or an offer."></textarea>
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r2-back="1">← Back</button>
+        <button class="btn" type="button" id="r2s2-next">Next: the steps →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r2s3">
+      <h3>3 · The steps, in order</h3>
+      <p>Up to six steps, in plain words. What does the business do first?</p>
+      <div class="dynamic-list" id="r2-steps"></div>
+      <button class="btn small secondary" type="button" id="r2-add-step">+ Add a step</button>
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r2-back="2">← Back</button>
+        <button class="btn" type="button" id="r2s3-next">Next: what comes out →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r2s4">
+      <h3>4 · What comes out</h3>
+      <label for="r2-output">The deliverable</label>
+      <input id="r2-output" type="text" placeholder="e.g. A finished ad, ready to post">
+      <label for="r2-good">What good looks like — in one line</label>
+      <input id="r2-good" type="text" placeholder="e.g. The ad says only what the catalogue says, and the photo is the shop's own.">
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r2-back="3">← Back</button>
+        <button class="btn" type="button" id="r2s4-next">Next: who approves what →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r2s5">
+      <h3>5 · Who approves what</h3>
+      <p>The agent drafts. The owner approves. Nothing goes out without the owner.</p>
+      <div id="r2-approvals"></div>
+      <label for="r2-approver">Who checks the work?</label>
+      <input id="r2-approver" type="text" placeholder="e.g. I do — the owner approves every ad before it goes out">
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r2-back="4">← Back</button>
+        <button class="btn" type="button" id="r2s5-next">Next: see the blueprint →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r2s6">
+      <h3>6 · Your agent blueprint</h3>
+      <div class="callout"><strong>This is a design, not a working agent.</strong> Building and setting it up is the Strategy Session work — the final report says that next to the call to action.</div>
+      <div id="r2-blueprint"></div>
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r2-back="5">← Back</button>
+        <button class="btn" type="button" id="r2s6-done">Done — go to Room 3 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROOM 3 ============ -->
+<section class="page" id="page-room3">
+  <div class="wrap">
+    <div class="wizardbar">
+      <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
+      <div class="progress"><i id="r3-progress" style="width:17%"></i></div>
+      <span class="hint" id="r3-step-label">Room 3 · Step 1 of 6</span>
+    </div>
+    <h2>Room 3 — Execute: your setup plan</h2>
+    <p class="hint">You decide; the agent executes the approved plan. Sense, decide, act, check — the agent watches for something, does the agreed thing, and you check the result.</p>
+
+    <div class="screen active" id="r3s1">
+      <h3>1 · Pick the blueprint</h3>
+      <p>The blueprint from Room 2 is already selected. There is one blueprint per visit, by design, so the report stays to one page.</p>
+      <div id="r3-blueprint-pick"></div>
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-nav="dashboard">← Dashboard</button>
+        <button class="btn" type="button" id="r3s1-next">Next: what it watches →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r3s2">
+      <h3>2 · What it watches</h3>
+      <p>Pick a trigger kind, then name the trigger in one sentence.</p>
+      <div id="r3-triggers"></div>
+      <label for="r3-trigger-text">The trigger, in one sentence</label>
+      <input id="r3-trigger-text" type="text" placeholder="e.g. New catalogue photos arrive">
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r3-back="1">← Back</button>
+        <button class="btn" type="button" id="r3s2-next">Next: what it does →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r3s3">
+      <h3>3 · What it does</h3>
+      <p>Up to five action steps, in order — what the agent does when the trigger fires.</p>
+      <div class="dynamic-list" id="r3-actions"></div>
+      <button class="btn small secondary" type="button" id="r3-add-action">+ Add an action</button>
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r3-back="2">← Back</button>
+        <button class="btn" type="button" id="r3s3-next">Next: what it never does alone →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r3s4">
+      <h3>4 · What it never does alone</h3>
+      <p>These five are pre-filled. The agent executes exactly what was approved, nothing more. To remove one, type a reason — a default is never dropped by accident.</p>
+      <div id="r3-never"></div>
+      <label for="r3-never-add">Add your own limit</label>
+      <input id="r3-never-add" type="text" placeholder="e.g. Never use a photo that isn't ours">
+      <button class="btn small secondary" type="button" id="r3-never-add-btn">+ Add limit</button>
+      <h3 style="margin-top:1.2rem">Authority dials</h3>
+      <div class="fieldrow two">
+        <div><label for="r3-budget">Budget ceiling</label>
+        <input id="r3-budget" type="text" placeholder="e.g. $0 — the agent spends nothing"></div>
+        <div><label for="r3-window">Time window</label>
+        <input id="r3-window" type="text" placeholder="e.g. Weekdays, 7 a.m. – 6 p.m."></div>
+      </div>
+      <label for="r3-escalate">Who it escalates to</label>
+      <input id="r3-escalate" type="text" placeholder="e.g. Me — the owner, by text">
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r3-back="3">← Back</button>
+        <button class="btn" type="button" id="r3s4-next">Next: the one number →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r3s5">
+      <h3>5 · The one number</h3>
+      <p>Name the measure before starting — written now, or you will never stop. What shows it worked, when you look at it, and when you stop.</p>
+      <label for="r3-measure">The one number that shows it worked</label>
+      <input id="r3-measure" type="text" placeholder="e.g. Ads posted per week">
+      <div class="fieldrow two">
+        <div><label for="r3-baseline">Where it stands today</label>
+        <input id="r3-baseline" type="text" placeholder="e.g. 0 ads a week — I do them by hand when I can"></div>
+        <div><label for="r3-look">When you look at it</label>
+        <input id="r3-look" type="text" placeholder="e.g. Every Monday morning"></div>
+      </div>
+      <label for="r3-review">Review date — when you decide keep, fix, or stop</label>
+      <input id="r3-review" type="date">
+      <label for="r3-stop">Stopping rule</label>
+      <textarea id="r3-stop" placeholder="e.g. If an ad ever goes out with a wrong price or a claim not in the catalogue, stop and review before continuing."></textarea>
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r3-back="4">← Back</button>
+        <button class="btn" type="button" id="r3s5-next">Next: see the setup plan →</button>
+      </div>
+    </div>
+
+    <div class="screen" id="r3s6">
+      <h3>6 · Your setup plan</h3>
+      <div class="callout"><strong>This is a plan, not a built agent.</strong> Setting the agent up is the consulting work — the final report says that next to the call to action. Any builder should be able to set it up from this page without guessing.</div>
+      <div id="r3-plan"></div>
+      <div class="navrow">
+        <button class="btn secondary" type="button" data-r3-back="5">← Back</button>
+        <button class="btn" type="button" id="r3s6-done">Done — see my report →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPORT ============ -->
+<section class="page" id="page-report">
+  <div class="wrap">
+    <div class="wizardbar noprint">
+      <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
+      <span class="hint">Your report — print it, or save it as a file.</span>
+    </div>
+    <div class="report" id="report-body"></div>
+    <div class="noprint" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+      <button class="btn" type="button" id="btn-print">Print / save as PDF</button>
+      <button class="btn secondary" type="button" id="btn-md">Download jobs (.md)</button>
+      <button class="btn secondary" type="button" id="btn-export2">Save my work (.json)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAMPLE ============ -->
+<section class="page" id="page-example">
+  <div class="wrap">
+    <div class="wizardbar noprint">
+      <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
+      <span class="hint">Worked example — what "done" looks like.</span>
+    </div>
+    <div class="callout"><strong>Real reported case.</strong> This example is built from a real reported case in the use-case file — Mulholland Grocery, Tom Mulholland, Malvern, Iowa — with its sources linked. The numbers are the numbers the source reported. Nothing here is invented, and no real client's private facts are used.</div>
+    <div class="report" id="example-body"></div>
+    <div class="noprint" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+      <button class="btn" type="button" id="btn-example-copy">Use this as my starting point</button>
+      <button class="btn secondary" type="button" data-nav="dashboard">Back to dashboard</button>
+    </div>
+  </div>
+</section>
+
+<div id="selftest-results"></div>
+
+<footer>
+  <div class="wrap">AMuseZing — a free tool from The Black Friday Agency · Your business details never leave your browser.</div>
+</footer>
+
+<script id="cases-data" type="application/json">{
+  "source": "muse-business-use-cases-facts.xlsx — 'Use cases' sheet",
+  "builtFrom": "/home/hatch/workspace/your_files/muse-use-cases-data/muse-business-use-cases-facts.xlsx",
+  "caseCount": 55,
+  "note": "Results are as reported by the source, not verified. Evidence labels are shown on every card. Rows with kind 'limit' are honest limits, not jobs, and are never ranked as matches.",
+  "cases": [
+    {
+      "caseId": "c01",
+      "useCase": "Audit email automations, stop double-emailing customers",
+      "function": "Customer follow-up and communication",
+      "business": "JaeLuxe Shoetique — April Polk, Columbus, OH",
+      "whatTheyDo": "Muse audited her email automations, shut down duplicate flows that were double-emailing customers, recreated the flows, rebuilt the templates and turned on tracking so she can see which emails drive sales — while she kept running her other businesses.",
+      "resultAsReported": "Duplicate emails stopped; tracking on (reported)",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://smallbiztrends.com/meta-launches-muse-ai-agent-for-small-business-workflows/",
+      "verified": "2026-11-30",
+      "top10": 1,
+      "industryTags": [
+        "retail",
+        "fashion",
+        "ecommerce"
+      ],
+      "group": "jaeluxe",
+      "groupLabel": "JaeLuxe Shoetique — April Polk, Columbus, OH",
+      "kind": "job"
+    },
+    {
+      "caseId": "c02",
+      "useCase": "Revamp brand guidelines + build UGC-influencer campaign",
+      "function": "Customer follow-up and communication",
+      "business": "JaeLuxe Shoetique — April Polk (her Muse is named 'Chase')",
+      "whatTheyDo": "'Chase' looked at her social handles and revamped brand guidelines, overhauled the website, updated and corrected email flows, writes strategies and looks at numbers. For a UGC-influencer campaign, Chase built the entire campaign from scratch — monitoring emails, replying to people interested in joining, even sending out contracts.",
+      "resultAsReported": "Full campaign built by Muse (reported)",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://nypost.com/2026/09/29/tech/meta-releases-new-secret-weapon-muse-assistant-aimed-at-small-businesses/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "retail",
+        "fashion",
+        "ecommerce"
+      ],
+      "group": "jaeluxe",
+      "groupLabel": "JaeLuxe Shoetique — April Polk, Columbus, OH",
+      "kind": "job"
+    },
+    {
+      "caseId": "c03",
+      "useCase": "Morning inbox triage + day briefing",
+      "function": "Customer follow-up and communication",
+      "business": "BeautiMarx Studio — Stacee Russell, Knoxville, TN",
+      "whatTheyDo": "Muse is her 'digital operations layer' while an in-person assistant handles on-site work; it gives an inbox triage (bills flagged, priority emails surfaced) and a day briefing (calendar, bookings, reminders) each morning. She reads them from her phone and tells it to act on what matters.",
+      "resultAsReported": "Daily recurring value (reported)",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://smallbiztrends.com/meta-launches-muse-ai-agent-for-small-business-workflows/",
+      "verified": "2026-11-30",
+      "top10": 3,
+      "industryTags": [
+        "beauty",
+        "salon",
+        "services"
+      ],
+      "group": "beautimarx",
+      "groupLabel": "BeautiMarx Studio — Stacee Russell, Knoxville, TN",
+      "kind": "job"
+    },
+    {
+      "caseId": "c04",
+      "useCase": "Rescue an unread $25,000 trip email",
+      "function": "Customer follow-up and communication",
+      "business": "Travel agency owner (Tyesha)",
+      "whatTheyDo": "Muse flagged a $25,000 family-trip email (15 people, Nickelodeon Punta Cana) that had sat unread in Outlook for almost a month, and helped her work out how to respond.",
+      "resultAsReported": "The family booked (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": 7,
+      "industryTags": [
+        "travel",
+        "services"
+      ],
+      "group": "tyesha",
+      "groupLabel": "Travel agency owner (Tyesha)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c05",
+      "useCase": "Alert to connection opportunities + draft responses",
+      "function": "Customer follow-up and communication",
+      "business": "Meta's stated capability (not a named business)",
+      "whatTheyDo": "Muse can alert owners to connection opportunities and draft responses, and identify emails that require responses and prepare drafts. Nothing is published or sent without approval.",
+      "resultAsReported": "Capability as stated by Meta",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://www.socialmediatoday.com/news/meta-launches-muse-ai-for-smbs/831714/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "alert-opportunities",
+      "groupLabel": "Meta's stated capability (not a named business)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c06",
+      "useCase": "Find unreplied enquiries + draft follow-ups; Friday 90-day check-in list",
+      "function": "Customer follow-up and communication",
+      "business": "Community prompt pattern (suggested, not a named case)",
+      "whatTheyDo": "Find unreplied enquiries in the inbox and draft a short follow-up for each; every Friday, list customers not contacted in 90 days and draft a check-in.",
+      "resultAsReported": "Suggested pattern, no named case",
+      "evidence": "Suggested prompt",
+      "evidenceRank": 7,
+      "evidencePlain": "Suggested prompt — a guide's suggested prompt; nobody is documented doing this yet",
+      "sourceUrl": "https://www.getmusehelp.com/for-businesses/muse-for-small-business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "unreplied-enquiries",
+      "groupLabel": "Community prompt pattern (suggested, not a named case)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c07",
+      "useCase": "Catalogue photos turned into social ads in 15 minutes",
+      "function": "Content and social media",
+      "business": "Mulholland Grocery — Tom Mulholland, Malvern, IA",
+      "whatTheyDo": "He highlighted items in his warehouse catalogue, sent Muse the pictures, and advertisements were produced 15 minutes later, vs 'hours typing all this out' before. He also uses Muse to produce social media ads and summarise special-order requests buried in his inbox.",
+      "resultAsReported": "'Hours typing' down to 15 minutes (reported)",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://nypost.com/2026/09/29/tech/meta-releases-new-secret-weapon-muse-assistant-aimed-at-small-businesses/",
+      "verified": "2026-11-30",
+      "top10": 5,
+      "industryTags": [
+        "grocery",
+        "retail"
+      ],
+      "group": "mulholland",
+      "groupLabel": "Mulholland Grocery — Tom Mulholland, Malvern, IA",
+      "kind": "job"
+    },
+    {
+      "caseId": "c08",
+      "useCase": "Facebook Page work — independent scored test",
+      "function": "Content and social media",
+      "business": "Independent test — AI Agents Library, Oct 10, 2026, free plan",
+      "whatTheyDo": "Four Page jobs scored: Page analytics 8.5/10 (figures matched Meta Business Suite exactly), caption writing in the owner's voice, images 7.5/10 (first attempts missed her brand, improved with a reference design, still put some words in images wrong), scheduled Page post 8.5/10, posting to a public Group 7/10.",
+      "resultAsReported": "Average 7.9/10; verdict: 'a good supervised Facebook assistant' that should not publish unsupervised. Broader 10-task business test: 6.5/10.",
+      "evidence": "Independent test",
+      "evidenceRank": 2,
+      "evidencePlain": "Independent test — an independent party scored or tested it",
+      "sourceUrl": "https://builtwithmuse.com/blog/what-muse-did-for-small-businesses",
+      "verified": "2026-11-30",
+      "top10": 6,
+      "industryTags": [
+        "general"
+      ],
+      "group": "fb-page-test",
+      "groupLabel": "Independent test — AI Agents Library, Oct 10, 2026, free plan",
+      "kind": "job"
+    },
+    {
+      "caseId": "c09",
+      "useCase": "Analyse Instagram comments, reels and stories for content ideas",
+      "function": "Content and social media",
+      "business": "Creator Kirx Diaz",
+      "whatTheyDo": "Has Muse analyse recent Instagram comments, reels and stories to identify audience questions and performance patterns, as a breakdown of what to make next for consistent posting.",
+      "resultAsReported": "Reported",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "creator"
+      ],
+      "group": "kirx",
+      "groupLabel": "Creator Kirx Diaz",
+      "kind": "job"
+    },
+    {
+      "caseId": "c10",
+      "useCase": "Find trending topics + unaddressed audience pain points",
+      "function": "Content and social media",
+      "business": "Adley, CEO of a viral-brands agency",
+      "whatTheyDo": "Asks Muse what's gaining traction in her niche and which audience pain points are unaddressed for top-of-funnel content, then has it pull creator data to identify landing-page-style content gaps.",
+      "resultAsReported": "Reported",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "agency",
+        "creator"
+      ],
+      "group": "adley",
+      "groupLabel": "Adley, CEO of a viral-brands agency",
+      "kind": "job"
+    },
+    {
+      "caseId": "c11",
+      "useCase": "461 raw ideas turned into a six-page content plan",
+      "function": "Content and social media",
+      "business": "Creator 'TC'",
+      "whatTheyDo": "Uploaded 461 raw content ideas; Muse returned a six-page APEX content plan with three pillars, a four-week schedule and a seven-day sprint.",
+      "resultAsReported": "Six-page plan from 461 ideas (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "creator"
+      ],
+      "group": "tc",
+      "groupLabel": "Creator 'TC'",
+      "kind": "job"
+    },
+    {
+      "caseId": "c12",
+      "useCase": "Auto cross-post top 20 Reels to other platforms",
+      "function": "Content and social media",
+      "business": "Creator Careese ('kwin')",
+      "whatTheyDo": "Set Muse to find her top 20 Instagram Reels and cross-post each to her other platforms, checking first so nothing posted twice and keeping captions identical; now standing work — every future Reel is cross-posted automatically.",
+      "resultAsReported": "Standing automation (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "creator"
+      ],
+      "group": "careese",
+      "groupLabel": "Creator Careese ('kwin')",
+      "kind": "job"
+    },
+    {
+      "caseId": "c13",
+      "useCase": "Analyse content + create promotional campaigns",
+      "function": "Content and social media",
+      "business": "Meta's stated capability (not a named business)",
+      "whatTheyDo": "Analyse content and create promotional campaigns; analyse what's working, 'draft next week, look at what's trending' (one of Meta's four starter prompts).",
+      "resultAsReported": "Capability as stated by Meta",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://dailyjade.com/meta-muse-for-small-business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "analyse-content",
+      "groupLabel": "Meta's stated capability (not a named business)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c14",
+      "useCase": "Photograph time cards to total payroll",
+      "function": "Email, calendar and daily operations",
+      "business": "Mulholland Grocery — Tom Mulholland, Malvern, IA",
+      "whatTheyDo": "Photographed employees' time cards and had Muse add them up. Also organises the employee schedule and summarises special-order requests from the inbox.",
+      "resultAsReported": "At least 15 minutes off payroll (reported)",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://about.fb.com/news/2026/09/introducing-muse-small-business/",
+      "verified": "2026-11-30",
+      "top10": 4,
+      "industryTags": [
+        "grocery",
+        "retail"
+      ],
+      "group": "mulholland",
+      "groupLabel": "Mulholland Grocery — Tom Mulholland, Malvern, IA",
+      "kind": "job"
+    },
+    {
+      "caseId": "c15",
+      "useCase": "Handle ~80% of a $42,000/year assistant's work",
+      "function": "Email, calendar and daily operations",
+      "business": "Shannon Kin (her Muse is named 'Jeeves')",
+      "whatTheyDo": "Muse handles morning briefings, meeting prep, follow-ups, social monitoring and flight monitoring; it also made calls to move her medical appointments and caught a five-hour error in her American Airlines calendar entries.",
+      "resultAsReported": "~80% of a $42,000/year assistant's responsibilities (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "shannon",
+      "groupLabel": "Shannon Kin (her Muse is named 'Jeeves')",
+      "kind": "job"
+    },
+    {
+      "caseId": "c16",
+      "useCase": "Track invoices, dashboards, map 308 saved locations, book tickets",
+      "function": "Email, calendar and daily operations",
+      "business": "Photography business ('Rube')",
+      "whatTheyDo": "Tracks invoices, updates business dashboards daily, built an interactive map from 308 saved Instagram locations, booked two Top of the Rock tickets, sends posting nudges.",
+      "resultAsReported": "Reported",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "photography",
+        "creator"
+      ],
+      "group": "rube",
+      "groupLabel": "Photography business ('Rube')",
+      "kind": "job"
+    },
+    {
+      "caseId": "c17",
+      "useCase": "Audit over a million Drive files in under five minutes; bank read-only via Plaid",
+      "function": "Email, calendar and daily operations",
+      "business": "Singer-songwriter Mickey Shiloh",
+      "whatTheyDo": "Muse audited over a million Google Drive files in under five minutes; connected her bank read-only via Plaid for financial updates; gets morning and evening briefings pulled from email, texts, calendar and Drive; prioritises DMs, plans trips, creates social assets, finds sync opportunities and crawls the web for show opportunities — 'with a standing warning that it can be wrong and needs human review.'",
+      "resultAsReported": "1M+ files audited in under 5 minutes (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "creator",
+        "music"
+      ],
+      "group": "mickey",
+      "groupLabel": "Singer-songwriter Mickey Shiloh",
+      "kind": "job"
+    },
+    {
+      "caseId": "c18",
+      "useCase": "Run two businesses around the clock as a solo owner",
+      "function": "Email, calendar and daily operations",
+      "business": "'Coco' — nail salon + yogurt store, solo owner",
+      "whatTheyDo": "Answers 2 a.m. business ideas, drafts a refund request, remembers meetings and sends notifications, helps track expenses, onboards employees and manages both calendars, 'working 24/7 without getting overwhelmed.'",
+      "resultAsReported": "Reported",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "salon",
+        "beauty",
+        "food",
+        "retail"
+      ],
+      "group": "coco",
+      "groupLabel": "'Coco' — nail salon + yogurt store, solo owner",
+      "kind": "job"
+    },
+    {
+      "caseId": "c19",
+      "useCase": "'I'm underwater' triage prompt",
+      "function": "Email, calendar and daily operations",
+      "business": "Meta starter prompt (official)",
+      "whatTheyDo": "'I'm underwater. What do I need to pay attention to from my email, calendar, news, etc.? Can you take any of it off my plate?'",
+      "resultAsReported": "Official starter prompt",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://www.uschamber.com/co/good-company/the-leap/meta-muse-small-business-ai",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "underwater",
+      "groupLabel": "Meta starter prompt (official)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c20",
+      "useCase": "Clear two months of admin backlog in one day",
+      "function": "Email, calendar and daily operations",
+      "business": "Community pattern (owner not named)",
+      "whatTheyDo": "'Cleared two months of admin backlog in one day' after a couple of days using Muse; owner cancelled his Claude subscription.",
+      "resultAsReported": "Two months of backlog in one day (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "backlog",
+      "groupLabel": "Community pattern (owner not named)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c21",
+      "useCase": "Turn 87,000 customer reviews into a SWOT in minutes",
+      "function": "Research and decision-making",
+      "business": "Live Bearded — Nathan Daggett, growth marketing strategist, Phoenix, AZ",
+      "whatTheyDo": "'I had Muse go through 87,000 customer reviews from our website and build a full strengths, weaknesses, opportunities and threats analysis of the business out of them. Doing that by hand would have taken me months. Muse did it in a few minutes.' Also: 'As a small business, we don't have the budget to hire a data scientist, so this is data and analytics that used to be out of reach for us.'",
+      "resultAsReported": "'Months' of work done 'in a few minutes' (reported)",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://www.uschamber.com/co/good-company/the-leap/meta-muse-small-business-ai",
+      "verified": "2026-11-30",
+      "top10": 2,
+      "industryTags": [
+        "ecommerce",
+        "retail",
+        "beauty"
+      ],
+      "group": "livebearded",
+      "groupLabel": "Live Bearded — Nathan Daggett, Phoenix, AZ",
+      "kind": "job"
+    },
+    {
+      "caseId": "c22",
+      "useCase": "Frost data + food-safety compliance paperwork",
+      "function": "Research and decision-making",
+      "business": "Bennett Orchards — Henry Bennett, 6th-generation grower, Frankford, DE",
+      "whatTheyDo": "Uses Muse on frost-protection data when weather threatens the crop and on food-safety compliance paperwork. Least quantified of Meta's three named testers; compliance is a domain where a confident wrong answer costs real money and Meta's story does not describe how the work was checked.",
+      "resultAsReported": "No quantified result reported",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://builtwithmuse.com/blog/what-muse-did-for-small-businesses",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "farm",
+        "agriculture",
+        "food"
+      ],
+      "group": "bennett",
+      "groupLabel": "Bennett Orchards — Henry Bennett, Frankford, DE",
+      "kind": "job"
+    },
+    {
+      "caseId": "c23",
+      "useCase": "Growth plan + monthly financial review prompts",
+      "function": "Research and decision-making",
+      "business": "Meta starter prompts (official)",
+      "whatTheyDo": "'Analyze this year's sales, campaigns, and social and make a growth plan.' And: 'How was my business's financial performance this month? Find any expenses that look off.'",
+      "resultAsReported": "Official starter prompts",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://dailyjade.com/meta-muse-for-small-business/",
+      "verified": "2026-11-30",
+      "top10": 9,
+      "industryTags": [
+        "general"
+      ],
+      "group": "growth-prompts",
+      "groupLabel": "Meta starter prompts (official)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c24",
+      "useCase": "Research a company before a call; research competitors and suppliers",
+      "function": "Research and decision-making",
+      "business": "Community pattern (suggested prompts, not named cases)",
+      "whatTheyDo": "Research a company before a call (what they do, size, recent news, one question to ask); research competitors/suppliers (pricing, customer complaints, where you could beat them, with sources and what couldn't be verified).",
+      "resultAsReported": "Suggested prompts, no named case",
+      "evidence": "Suggested prompt",
+      "evidenceRank": 7,
+      "evidencePlain": "Suggested prompt — a guide's suggested prompt; nobody is documented doing this yet",
+      "sourceUrl": "https://www.superagnt.com/muse/prompts",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "research-prompts",
+      "groupLabel": "Community pattern (suggested prompts, not named cases)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c25",
+      "useCase": "Research underpriced land, businesses for sale, car arbitrage",
+      "function": "Research and decision-making",
+      "business": "Reddit user, r/MuseAgent (Oct 12, 2026)",
+      "whatTheyDo": "Tested research into underpriced land and undervalued businesses for sale, plus car arbitrage on Facebook Marketplace; concluded 'having Muse do the research portion is a game changer' — but no purchase, sale or revenue was documented.",
+      "resultAsReported": "No purchase/sale/revenue documented (self-reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://builtwithmuse.com/blog/what-muse-did-for-small-businesses",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "reddit-research",
+      "groupLabel": "Reddit user, r/MuseAgent (Oct 12, 2026)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c26",
+      "useCase": "Scan local Facebook groups for roofing/service leads, daily report",
+      "function": "Lead generation and sales",
+      "business": "Roofing companies — Contractor Dynamics / NAILED IT podcast, ep. 333, Nov 19, 2026",
+      "whatTheyDo": "Muse scans the local Facebook groups a roofer is in for homeowners asking for roofing help, then reports back so the roofer can reply first with a helpful, personal answer; schedule daily scans so 'a lead report is waiting for you every morning.'",
+      "resultAsReported": "How-to video, not a measured outcome",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://creators.spotify.com/pod/profile/nailedit/episodes/72--How-to-WIN-With-Marketing-on-a-Small-Budget--Contractor-Marketing-Strategies-e1i0ohg",
+      "verified": "2026-11-30",
+      "top10": 8,
+      "industryTags": [
+        "roofing",
+        "contractor",
+        "trades",
+        "home-services"
+      ],
+      "group": "roofing",
+      "groupLabel": "Roofing companies — Contractor Dynamics / NAILED IT podcast",
+      "kind": "job"
+    },
+    {
+      "caseId": "c27",
+      "useCase": "Facebook group leads turned into a scheduled meeting",
+      "function": "Lead generation and sales",
+      "business": "Reddit user (via Built With Muse)",
+      "whatTheyDo": "Muse pulled public posts from local Facebook groups where people were asking for roofing work; separately, for website/social-media services for new businesses, he reached out to prospects Muse found and 'a meeting is scheduled.'",
+      "resultAsReported": "One meeting scheduled; zero documented income",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://builtwithmuse.com/blog/what-muse-did-for-small-businesses",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "roofing",
+        "contractor",
+        "agency",
+        "home-services"
+      ],
+      "group": "fb-group-meeting",
+      "groupLabel": "Reddit user (via Built With Muse)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c28",
+      "useCase": "Research 50 prospects + draft outreach in 3 minutes",
+      "function": "Lead generation and sales",
+      "business": "Community (owner not named)",
+      "whatTheyDo": "A user had Muse research 50 prospective customers and draft outreach emails for them in three minutes — 'prospecting work that would normally take days.'",
+      "resultAsReported": "50 prospects in 3 minutes (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "fifty-prospects",
+      "groupLabel": "Community (owner not named)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c29",
+      "useCase": "Write a full 14-page lead-generation strategy",
+      "function": "Lead generation and sales",
+      "business": "Community (agency, owner not named)",
+      "whatTheyDo": "Screen-recorded walkthrough: Muse wrote a full 14-page lead-generation strategy document for an agency's Savannah home-service clients.",
+      "resultAsReported": "14-page strategy (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "agency"
+      ],
+      "group": "leadgen-strategy",
+      "groupLabel": "Community (agency, owner not named)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c30",
+      "useCase": "Marketplace rental listing — rented in 14 days at full asking rent",
+      "function": "Lead generation and sales",
+      "business": "Community (rental property owner, not named)",
+      "whatTheyDo": "Muse created the Facebook Marketplace listing for a house, answered incoming inquiries itself, scheduled viewing appointments and put them on the calendar; the house was rented within 14 days at full asking rent, with the no-pets policy held firm.",
+      "resultAsReported": "Rented in 14 days at full asking rent (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "rental",
+        "property",
+        "real-estate"
+      ],
+      "group": "rental-owner",
+      "groupLabel": "Community (rental property owner, not named)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c31",
+      "useCase": "Watch Marketplace for furniture flips under $150",
+      "function": "Lead generation and sales",
+      "business": "Furniture flipper 'Lilly'",
+      "whatTheyDo": "Muse watches Facebook Marketplace within 20 miles of zip 88310 for dressers/nightstands under $150, sending morning alerts with details and drafted negotiation messages; she sourced a $75 mid-century bedroom set and $20 end tables.",
+      "resultAsReported": "$75 set + $20 end tables sourced (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "retail",
+        "ecommerce",
+        "resale"
+      ],
+      "group": "lilly",
+      "groupLabel": "Furniture flipper 'Lilly'",
+      "kind": "job"
+    },
+    {
+      "caseId": "c32",
+      "useCase": "'Find new customers' goal + Stripe revenue help",
+      "function": "Lead generation and sales",
+      "business": "Meta's stated capability (not a named business)",
+      "whatTheyDo": "Give Muse a goal such as 'finding new customers' and it works toward it using what it learns from connected accounts about products, brand voice and common customer questions; Stripe integration can help 'analyze revenue, manage products and prices, find customers and create invoices or payment links.'",
+      "resultAsReported": "Capability as stated by Meta",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://smallbiztrends.com/meta-launches-muse-ai-agent-for-small-business-workflows/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "find-customers",
+      "groupLabel": "Meta's stated capability (not a named business)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c33",
+      "useCase": "Third-party prospecting prompts need a custom connector — not native Muse",
+      "function": "Lead generation and sales",
+      "business": "Caution — SuperAgnt prompts 26–30 (staging test, Nov 3, 2026)",
+      "whatTheyDo": "Find 25 business owners and verify work emails — needs SuperAgnt's own people-data connector added to Muse as a custom connector. Its staging test (tool calls over MCP, not inside Muse) returned 25 owners from 149 matches and verified all 25 emails in 63 seconds for 68.5 cents. Do not present as a Muse-native result.",
+      "resultAsReported": "25 owners verified in 63 seconds for 68.5 cents (staging test, not in Muse)",
+      "evidence": "Independent test",
+      "evidenceRank": 2,
+      "evidencePlain": "Independent test — an independent party scored or tested it",
+      "sourceUrl": "https://www.superagnt.com/muse/prompts",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "prospecting-caution",
+      "groupLabel": "Caution — SuperAgnt prompts 26–30 (staging test, Nov 3, 2026)",
+      "kind": "limit"
+    },
+    {
+      "caseId": "c34",
+      "useCase": "Draft-only customer replies — no autonomous customer service",
+      "function": "Customer service",
+      "business": "Meta's stated capability (not a named business)",
+      "whatTheyDo": "Muse can alert owners to connection opportunities and draft responses, and identify emails that require responses and prepare drafts. It does not publish or send without approval. No documented case was found of Muse running a customer-service inbox autonomously for a named business.",
+      "resultAsReported": "Weakest category — no autonomous case found",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://www.socialmediatoday.com/news/meta-launches-muse-ai-for-smbs/831714/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "draft-replies",
+      "groupLabel": "Meta's stated capability (not a named business)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c35",
+      "useCase": "Rental inquiries answered + viewings scheduled by Muse",
+      "function": "Customer service",
+      "business": "Community (rental property owner, not named)",
+      "whatTheyDo": "The one reported exception to draft-only: Muse 'answered incoming inquiries itself' for a Marketplace rental listing and scheduled viewings; rented in 14 days at full asking rent.",
+      "resultAsReported": "Rented in 14 days (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "rental",
+        "property",
+        "real-estate"
+      ],
+      "group": "rental-owner",
+      "groupLabel": "Community (rental property owner, not named)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c36",
+      "useCase": "Reply to UGC-influencer applicants + send contracts",
+      "function": "Customer service",
+      "business": "JaeLuxe Shoetique — April Polk ('Chase')",
+      "whatTheyDo": "Monitored emails and replied to people interested in joining the UGC-influencer programme, 'even sending out contracts.'",
+      "resultAsReported": "Reported",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://nypost.com/2026/09/29/tech/meta-releases-new-secret-weapon-muse-assistant-aimed-at-small-businesses/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "retail",
+        "fashion",
+        "ecommerce"
+      ],
+      "group": "jaeluxe",
+      "groupLabel": "JaeLuxe Shoetique — April Polk, Columbus, OH",
+      "kind": "job"
+    },
+    {
+      "caseId": "c37",
+      "useCase": "What Muse does NOT do in customer service",
+      "function": "Customer service",
+      "business": "Independent guide — GetMuseHelp",
+      "whatTheyDo": "'Muse drafts replies, but it does not answer your customers on its own, and there is no phone or chat channel for customers to reach it. It does not run your customer replies overnight by itself.' No phone-answering connector is announced; Muse cannot call your customers/leads (it can phone a business on your behalf as a paid US feature since Nov 12, 2026).",
+      "resultAsReported": "Limit, as stated by an independent guide",
+      "evidence": "Independent guide",
+      "evidenceRank": 4,
+      "evidencePlain": "Independent guide — an independent guide describing the work",
+      "sourceUrl": "https://www.getmusehelp.com/for-businesses/muse-for-small-business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "cs-limits",
+      "groupLabel": "Independent guide — GetMuseHelp",
+      "kind": "limit"
+    },
+    {
+      "caseId": "c38",
+      "useCase": "Draft replies to bad reviews, thank-yous, weekly review checks",
+      "function": "Customer service",
+      "business": "Suggested prompts (not a named case)",
+      "whatTheyDo": "Draft a calm, specific reply to a bad review; draft thank-yous to recent buyers asking for a review; weekly check of reviews under four stars.",
+      "resultAsReported": "Suggested prompts, no named case",
+      "evidence": "Suggested prompt",
+      "evidenceRank": 7,
+      "evidencePlain": "Suggested prompt — a guide's suggested prompt; nobody is documented doing this yet",
+      "sourceUrl": "https://www.superagnt.com/muse/prompts",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "review-replies",
+      "groupLabel": "Suggested prompts (not a named case)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c39",
+      "useCase": "Weekday 7 a.m. daily brief (recurring task)",
+      "function": "Automations and delegated helpers",
+      "business": "Recurring-task pattern (Meta help on recurring tasks)",
+      "whatTheyDo": "'Every weekday at 7am, send me one short message: today's meetings, emails that need my reply today, and anything due this week. Keep it under 120 words. Don't reply to anyone for me.' Muse runs it on schedule until cancelled. BeautiMarx's morning triage + day briefing and Shannon Kin's morning briefings are live instances of this pattern.",
+      "resultAsReported": "Recurring scheduled work",
+      "evidence": "Suggested prompt",
+      "evidenceRank": 7,
+      "evidencePlain": "Suggested prompt — a guide's suggested prompt; nobody is documented doing this yet",
+      "sourceUrl": "https://www.superagnt.com/muse/prompts",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "daily-brief",
+      "groupLabel": "Recurring-task pattern (Meta help on recurring tasks)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c40",
+      "useCase": "Standing daily lead scans of Facebook groups",
+      "function": "Automations and delegated helpers",
+      "business": "Roofing lead scans (see Lead generation row)",
+      "whatTheyDo": "Schedule daily scans of Facebook groups so a lead report waits every morning.",
+      "resultAsReported": "Standing work, how-to not measured outcome",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://creators.spotify.com/pod/profile/nailedit/episodes/72--How-to-WIN-With-Marketing-on-a-Small-Budget--Contractor-Marketing-Strategies-e1i0ohg",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "roofing",
+        "contractor",
+        "trades",
+        "home-services"
+      ],
+      "group": "roofing",
+      "groupLabel": "Roofing companies — Contractor Dynamics / NAILED IT podcast",
+      "kind": "job"
+    },
+    {
+      "caseId": "c41",
+      "useCase": "Standing auto cross-posting of every future Reel",
+      "function": "Automations and delegated helpers",
+      "business": "Creator Careese ('kwin')",
+      "whatTheyDo": "Standing work: every future Reel is cross-posted automatically after the top-20 backlog was cleared.",
+      "resultAsReported": "Standing automation (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "creator"
+      ],
+      "group": "careese",
+      "groupLabel": "Creator Careese ('kwin')",
+      "kind": "job"
+    },
+    {
+      "caseId": "c42",
+      "useCase": "Standing morning Marketplace watch alerts",
+      "function": "Automations and delegated helpers",
+      "business": "Furniture flipper 'Lilly'",
+      "whatTheyDo": "Standing morning alerts for dressers/nightstands under $150 within 20 miles, with drafted haggle texts.",
+      "resultAsReported": "Standing automation (reported)",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "retail",
+        "ecommerce",
+        "resale"
+      ],
+      "group": "lilly",
+      "groupLabel": "Furniture flipper 'Lilly'",
+      "kind": "job"
+    },
+    {
+      "caseId": "c43",
+      "useCase": "Named delegated helpers with standing jobs",
+      "function": "Automations and delegated helpers",
+      "business": "Pattern across community cases",
+      "whatTheyDo": "Owners name their Muse (Polk's 'Chase', Mulholland's 'Wall-E', Shannon Kin's 'Jeeves', photography's 'Rube', 'Coco', 'Mila', 'Dana', 'TC', 'Poppy', 'Mr. Chang') and hand it standing jobs; the pattern in the community record is that Muse 'handles the repetitive middle of a process so the owner only steps in for decisions.'",
+      "resultAsReported": "Pattern, not one case",
+      "evidence": "Community-reported",
+      "evidenceRank": 3,
+      "evidencePlain": "Community-reported — an owner reported it themselves; not independently measured",
+      "sourceUrl": "https://www.useofmuse.com/category/business/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "named-helpers",
+      "groupLabel": "Pattern across community cases",
+      "kind": "job"
+    },
+    {
+      "caseId": "c44",
+      "useCase": "Muse Mail — Muse's own @muse.ai address",
+      "function": "Automations and delegated helpers",
+      "business": "Muse Mail (Meta feature)",
+      "whatTheyDo": "Muse gets its own @muse.ai address so you can cc it on a thread or forward a message and hand the task over; rolling out since Nov 20, 2026 (paid US/Canada from Nov 10). Dec 2 update: wider rollout to everyone including free plans Nov 20; no official market list; no Dec change.",
+      "resultAsReported": "Rollout status",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://www.getmusehelp.com/for-businesses/muse-for-small-business/",
+      "verified": "2026-12-02",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "muse-mail",
+      "groupLabel": "Muse Mail (Meta feature)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c45",
+      "useCase": "Order tracker / client hub Spaces",
+      "function": "Spaces / small apps built in Muse",
+      "business": "Meta's official examples (Nov 6, 2026 — no named business yet documented using one)",
+      "whatTheyDo": "'An order tracker for your small business, with new orders, customer messages and what needs to ship today' and 'A client hub for your freelance work, with projects, deadlines, and invoices.' Tell Muse about the idea and it builds it; spaces keep themselves up to date in the background from connected apps; pin to sidebar/tabs and schedule when they appear.",
+      "resultAsReported": "Official examples only — no named business shown using one",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/",
+      "verified": "2026-11-30",
+      "top10": 10,
+      "industryTags": [
+        "general"
+      ],
+      "group": "spaces-examples",
+      "groupLabel": "Meta's official examples (Nov 6, 2026 — no named business yet documented using one)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c46",
+      "useCase": "Order tracker / client hub prompts",
+      "function": "Spaces / small apps built in Muse",
+      "business": "Suggested prompts (independent guides, not named cases)",
+      "whatTheyDo": "Order tracker: 'Set up an order tracker with customer name, item, paid or unpaid, and shipping status.' Client hub: 'Build a client hub with projects, deadlines, invoice amounts and whether each invoice is paid.'",
+      "resultAsReported": "Suggested prompts, no named case",
+      "evidence": "Suggested prompt",
+      "evidenceRank": 7,
+      "evidencePlain": "Suggested prompt — a guide's suggested prompt; nobody is documented doing this yet",
+      "sourceUrl": "https://trickietech.com/muse-spaces-how-to-use/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "spaces-prompts",
+      "groupLabel": "Suggested prompts (independent guides, not named cases)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c47",
+      "useCase": "Build working apps via the Lovable connector",
+      "function": "Spaces / small apps built in Muse",
+      "business": "Meta's stated capability (not a named business)",
+      "whatTheyDo": "Businesses can describe tools they need, such as a booking page or inventory tracker, and use Lovable through Muse to create working applications. Stated capability, no named business case found.",
+      "resultAsReported": "Capability as stated by Meta",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://smallbiztrends.com/meta-launches-muse-ai-agent-for-small-business-workflows/",
+      "verified": "2026-11-30",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "lovable",
+      "groupLabel": "Meta's stated capability (not a named business)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c48",
+      "useCase": "Spaces limits — personal only, no sharing yet",
+      "function": "Spaces / small apps built in Muse",
+      "business": "Meta (Nov 6, 2026)",
+      "whatTheyDo": "Spaces are personal: 'Starting today, spaces are available everywhere Muse is available. We're also exploring ways for you to share your spaces with others' — sharing is not live yet. No separate price for Spaces was stated. Dec 2 update: still personal-only, no sharing launch since.",
+      "resultAsReported": "Limit, as stated by Meta",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/",
+      "verified": "2026-12-02",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "spaces-limits",
+      "groupLabel": "Meta (Nov 6, 2026)",
+      "kind": "limit"
+    },
+    {
+      "caseId": "c49",
+      "useCase": "JaeLuxe — updated numbers in Meta-sponsored re-publication",
+      "function": "Customer follow-up and communication",
+      "business": "JaeLuxe Shoetique — April Polk (Meta-sponsored BI Studios piece, syndicated ~Nov 30–Dec 1)",
+      "whatTheyDo": "Named her Muse 'Chase', uploaded brand guide/website/social, set goal to double revenue by Q4 2027. Chase audited back-end workflows, fixed website tags for retargeting, cart button and product search, and builds/tests Meta ads.",
+      "resultAsReported": "Ad spend 'probably a third' of before; 'on track' to double revenue by Q4 2027; 'probably completed more tasks in the last two months than in the last six months to a year' — self-reported in a SPONSORED piece, NOT independent, NOT a new business.",
+      "evidence": "Meta-sponsored",
+      "evidenceRank": 6,
+      "evidencePlain": "Meta-sponsored — the numbers are the business's own claims in a sponsored piece, not independent proof",
+      "sourceUrl": "https://4me.news/blog/metas-muse-lets-april-polk-scale-jae-luxe-without-burnout/",
+      "verified": "2026-12-02",
+      "top10": null,
+      "industryTags": [
+        "retail",
+        "fashion",
+        "ecommerce"
+      ],
+      "group": "jaeluxe",
+      "groupLabel": "JaeLuxe Shoetique — April Polk, Columbus, OH",
+      "kind": "job"
+    },
+    {
+      "caseId": "c50",
+      "useCase": "Mulholland Grocery — re-surfaced in a guide updated Dec 2",
+      "function": "Content and social media",
+      "business": "Mulholland Grocery — Tom Mulholland, Malvern, IA",
+      "whatTheyDo": "Photographs wholesaler catalog; Muse builds weekly ad; Muse adds up time cards for payroll.",
+      "resultAsReported": "Weekly ad 'from a couple of hours to about 15 minutes'; payroll 'at least 15 minutes' saved. Case itself is Oct 13, a pre-launch Meta tester with close Meta ties.",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://smallbizagentusecases.com/guides/ai-for-retail-stores/",
+      "verified": "2026-12-02",
+      "top10": null,
+      "industryTags": [
+        "grocery",
+        "retail"
+      ],
+      "group": "mulholland",
+      "groupLabel": "Mulholland Grocery — Tom Mulholland, Malvern, IA",
+      "kind": "job"
+    },
+    {
+      "caseId": "c51",
+      "useCase": "Bennett Orchards — website revised in minutes; frost logs compiled",
+      "function": "Research and decision-making",
+      "business": "Bennett Orchards — Henry Bennett, Frankford, DE",
+      "whatTheyDo": "Muse revised the website in minutes; compiled thousands of Excel frost logs into graphs of frost-mitigation methods shared across the Mid-Atlantic.",
+      "resultAsReported": "Tasks that 'used to take weeks in minutes' (per CNBC). No new numbers since Nov 30.",
+      "evidence": "Named business",
+      "evidenceRank": 1,
+      "evidencePlain": "Named business — a real business, named in the source, doing this with Muse",
+      "sourceUrl": "https://www.uschamber.com/co/good-company/the-leap/meta-muse-small-business-ai",
+      "verified": "2026-12-02",
+      "top10": null,
+      "industryTags": [
+        "farm",
+        "agriculture",
+        "food"
+      ],
+      "group": "bennett",
+      "groupLabel": "Bennett Orchards — Henry Bennett, Frankford, DE",
+      "kind": "job"
+    },
+    {
+      "caseId": "c52",
+      "useCase": "Poppy businesses — BYLT, Mercury, Hertz",
+      "function": "Lead generation and sales",
+      "business": "BYLT / Mercury / Hertz (Poppy v1.0, Nov 13, 2026)",
+      "whatTheyDo": "BYLT (soon, via Meta Business Agent): find products, check availability, build a cart. Mercury (via Sierra): check business/personal balances and transactions, categorise spending, request payments/transfers. Hertz (pilot via Decagon): look up, change, extend reservations. Shopify enabled Poppy for every merchant.",
+      "resultAsReported": "No results or numbers reported for any Poppy business.",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://muse.ai/blog/poppy-personal-agent-protocol",
+      "verified": "2026-12-02",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "poppy",
+      "groupLabel": "BYLT / Mercury / Hertz (Poppy v1.0, Nov 13, 2026)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c53",
+      "useCase": "Loblaw connector — first Canadian retailer",
+      "function": "Lead generation and sales",
+      "business": "Loblaw (retailer, not an SMB)",
+      "whatTheyDo": "First Canadian retailer connector; meal planning, basket building and checkout in Muse at participating banners; remembers brand preferences and allergies.",
+      "resultAsReported": "No sales or results numbers.",
+      "evidence": "Meta capability",
+      "evidenceRank": 5,
+      "evidencePlain": "Meta capability — Meta says Muse can do this; not a named business doing it",
+      "sourceUrl": "https://www.loblaw.ca/en/loblaw-becomes-first-canadian-retailer-to-bring-ai-powered-shopping-to-metas-muse/",
+      "verified": "2026-12-02",
+      "top10": null,
+      "industryTags": [
+        "grocery",
+        "retail"
+      ],
+      "group": "loblaw",
+      "groupLabel": "Loblaw (retailer, not an SMB)",
+      "kind": "job"
+    },
+    {
+      "caseId": "c54",
+      "useCase": "Reuters holiday-shopping test — agent checkout reliability",
+      "function": "Lead generation and sales",
+      "business": "Independent test — Reuters, published Nov 30, 2026",
+      "whatTheyDo": "Test Nov 9–20, $200 budget, 5 fictional family members, delivery by Nov 23. Muse bought 5 items (Lowe's pillow $32.64; Dick's Nike sneakers $68; Best Buy headphones $33.73; Sephora skincare after Ulta failed 3 times on a $25.99 set; Michaels sorting cube), stayed in budget, asked approval before purchases — but hit a dead end 11 times finalising purchases, Amazon blocked it entirely, Kohl's/Walmart had friction.",
+      "resultAsReported": "5 of 5 bought, but 11 checkout dead ends; only 2 of 5 items arrived by Nov 23 (2 a day late, 1 still not arrived). Consumer shopping, not SMB work — relevant to agent-checkout reliability for businesses selling through Muse.",
+      "evidence": "Independent test",
+      "evidenceRank": 2,
+      "evidencePlain": "Independent test — an independent party scored or tested it",
+      "sourceUrl": "https://moneywise.com/news/top-stories/meta-ai-muse-holiday-shopping-test-results",
+      "verified": "2026-12-02",
+      "top10": null,
+      "industryTags": [
+        "general"
+      ],
+      "group": "reuters-test",
+      "groupLabel": "Independent test — Reuters, published Nov 30, 2026",
+      "kind": "limit"
+    },
+    {
+      "caseId": "c55",
+      "useCase": "Bygga field test — weekly newsletter research on the free plan",
+      "function": "Research and decision-making",
+      "business": "Independent test — Bygga, published Nov 25, 2026 (before the Nov 30 cutoff; newest scored business-work test found)",
+      "whatTheyDo": "Australian creative business gave Muse a real weekly job: finding stories for its Monday newsletter, The Footings, from Nov 18, on the free plan.",
+      "resultAsReported": "Score 23/25 (Quality 4, Speed 5, Control 5, Cost 5, Data handling 4). Found 22/24 stories, 14 published; week used 59% of free weekly allowance. Verdict: 'Muse finds, Claude checks, we decide.'",
+      "evidence": "Independent test",
+      "evidenceRank": 2,
+      "evidencePlain": "Independent test — an independent party scored or tested it",
+      "sourceUrl": "https://www.bygga.com.au/insights/meta-muse-field-test",
+      "verified": "2026-12-02",
+      "top10": null,
+      "industryTags": [
+        "creator",
+        "agency"
+      ],
+      "group": "bygga",
+      "groupLabel": "Independent test — Bygga, published Nov 25, 2026",
+      "kind": "job"
+    }
+  ]
+}</script>
+<script src="app.js"></script>
+</body>
+</html>
