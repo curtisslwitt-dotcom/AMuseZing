@@ -1,303 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMuseZing — What can Muse do for your business?</title>
-<meta name="description" content="A free tool for any business owner: find out what Muse can do for your business, design your first agent, and take the setup plan home. No account, no download.">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c43">
+  <meta name="description" content="Find a job Muse can help with, design your first agent, and take home a practical setup plan. A free workspace from The Black Friday Agency.">
+  <title>AMuseZing | Your Muse agent planner</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <img src="assets/tbfa-logo-gold.png" alt="The Black Friday Agency" id="top-logo">
-    <div class="brand">A<span>Muse</span>Zing</div>
-    <nav>
-      <button type="button" data-nav="dashboard">Home</button>
-      <button type="button" data-nav="report">My report</button>
-    </nav>
-  </div>
-</header>
-
-<!-- ============ DASHBOARD ============ -->
-<section class="page active" id="page-dashboard">
-  <div class="hero">
-    <div class="wrap">
-      <h1>What can <span>Muse</span> do for you?</h1>
-      <p>Find out in about 5 minutes — then design your first agent.</p>
-      <p class="sub">Free. No account. No download.</p>
-      <p style="margin-top:1.1rem"><button class="btn" id="btn-start" type="button">Start my visit</button>
-      <button class="btn secondary" id="btn-resume" type="button" style="display:none">Resume where I left off</button></p>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="steps" aria-label="How it works">
-      <div class="step"><strong>1 · Discover</strong><br>What Muse can do for your business</div>
-      <div class="arrow">→</div>
-      <div class="step"><strong>2 · Design</strong><br>Design your first agent</div>
-      <div class="arrow">→</div>
-      <div class="step"><strong>3 · Execute</strong><br>Your setup plan</div>
-      <div class="arrow">→</div>
-      <div class="step"><strong>Report</strong><br>One page, whole story</div>
-    </div>
-
-    <div class="roomgrid">
-      <div class="card roomcard">
-        <h3><span class="num">1</span> Discover</h3>
-        <p>Real businesses like yours.</p>
-        <p class="status todo" id="status-r1">Not started</p>
-        <p class="hint">About 2 minutes</p>
-        <button class="btn small" type="button" data-open-room="1">Open Room 1</button>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="bar"><div class="wrap bar-inner">
+    <button type="button" class="identity" data-go="home" aria-label="AMuseZing home"><span class="logo-crop"><img src="assets/tbfa-black.webp" alt="The Black Friday Agency"></span><span class="brand">A<i>Muse</i>Zing</span></button>
+    <details id="tools"><summary>Workspace <span aria-hidden="true">⌄</span></summary>
+      <div class="tool-menu">
+        <button type="button" data-go="home">Workspace home</button>
+        <button type="button" data-action="export">Download saved work</button>
+        <button type="button" data-action="import">Open saved work</button>
+        <button type="button" data-action="reset">Start over</button>
       </div>
-      <div class="card roomcard">
-        <h3><span class="num">2</span> Design</h3>
-        <p>Pick a job. Map it. Design your agent.</p>
-        <p class="status todo" id="status-r2">Not started</p>
-        <p class="hint">About 2 minutes</p>
-        <button class="btn small" type="button" data-open-room="2">Open Room 2</button>
-      </div>
-      <div class="card roomcard">
-        <h3><span class="num">3</span> Execute</h3>
-        <p>What it watches, does, and never does alone.</p>
-        <p class="status todo" id="status-r3">Not started</p>
-        <p class="hint">About 1 minute</p>
-        <button class="btn small" type="button" data-open-room="3">Open Room 3</button>
-      </div>
-    </div>
-
-    <div class="examplebox">
-      <h3>See what "done" looks like — the grocer</h3>
-      <p>Tom Mulholland's Muse turned catalogue photos into social ads in 15 minutes.</p>
-      <button class="btn small" type="button" id="btn-example">Open the grocer example</button>
-    </div>
-
-    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-      <button class="btn secondary" type="button" id="btn-export">Save my work (.json)</button>
-      <button class="btn secondary" type="button" id="btn-import">Load saved work</button>
-      <input type="file" id="import-file" accept=".json,application/json" style="display:none">
-      <button class="btn ghost" type="button" id="btn-startover">Start over</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============ ROOM 1 ============ -->
-<section class="page" id="page-room1">
-  <div class="wrap">
-    <div class="wizardbar">
-      <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
-      <div class="progress"><i id="r1-progress" style="width:50%"></i></div>
-      <span class="hint" id="r1-step-label">Room 1 · Step 1 of 2</span>
-    </div>
-    <h2>Room 1 — Discover: what can Muse do for you?</h2>
-
-    <div class="screen active" id="r1s1">
-      <h3>1 · Your business</h3>
-      <label for="biz-industry">Your industry</label>
-      <div class="chips" id="industry-chips"></div>
-      <input id="biz-industry" type="text" placeholder="Type your industry, or pick a chip above" autocomplete="off">
-      <label for="biz-specialty">What do you specialize in? <span class="hint">(one line)</span></label>
-      <input id="biz-specialty" type="text" placeholder="e.g. A small-town grocery with a printed catalogue">
-      <h3 style="margin-top:1.2rem">What eats your time?</h3>
-      <p>Pick up to 3 — or "Not sure".</p>
-      <div id="function-list"></div>
-      <label class="checkline"><input type="checkbox" id="func-notsure"> <span><strong>Not sure — show me everything</strong></span></label>
-      <div class="navrow">
-        <span></span>
-        <button class="btn" type="button" id="r1s1-next">Next: see my matches →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r1s2">
-      <h3>2 · Your matches</h3>
-      <p>Star the ones that fit.</p>
-      <div id="r1-nocase"></div>
-      <div id="r1-matches"></div>
-      <div class="limitbox" id="r1-limits" style="display:none">
-        <h4>Honest limits — what Muse can't do (yet)</h4>
-        <div id="r1-limits-body"></div>
-      </div>
-      <h3 style="margin-top:1.2rem">Your top 3 Muse jobs</h3>
-      <p>Your jobs, your words, your hours.</p>
-      <div id="r1-jobs"></div>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r1-back="1">← Back</button>
-        <button class="btn" type="button" id="r1s2-done">Done — go to Room 2 →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ROOM 2 ============ -->
-<section class="page" id="page-room2">
-  <div class="wrap">
-    <div class="wizardbar">
-      <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
-      <div class="progress"><i id="r2-progress" style="width:34%"></i></div>
-      <span class="hint" id="r2-step-label">Room 2 · Step 1 of 3</span>
-    </div>
-    <h2>Room 2 — Design: your first agent</h2>
-
-    <div class="screen active" id="r2s1">
-      <h3>1 · Pick the job</h3>
-      <p>Pick one — or type your own.</p>
-      <div id="r2-job-list"></div>
-      <label for="r2-job-custom">Or type a different job</label>
-      <input id="r2-job-custom" type="text" placeholder="e.g. Answer new-customer emails the same day">
-      <h3 style="margin-top:1.2rem">2 · What goes in</h3>
-      <div id="r2-inputs"></div>
-      <label for="r2-inputs-note">What exactly is the agent given?</label>
-      <textarea id="r2-inputs-note" placeholder="e.g. The catalogue photos and the words already in the catalogue — the agent uses only words already in the brief, and never invents a price or an offer."></textarea>
-      <h3 style="margin-top:1.2rem">3 · The steps, in order</h3>
-      <p>Six steps max, in plain words.</p>
-      <div class="dynamic-list" id="r2-steps"></div>
-      <button class="btn small secondary" type="button" id="r2-add-step">+ Add a step</button>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-nav="dashboard">← Dashboard</button>
-        <button class="btn" type="button" id="r2s1-next">Next: output and approval →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r2s2">
-      <h3>4 · What comes out</h3>
-      <label for="r2-output">The deliverable</label>
-      <input id="r2-output" type="text" placeholder="e.g. A finished ad, ready to post">
-      <label for="r2-good">What good looks like — in one line</label>
-      <input id="r2-good" type="text" placeholder="e.g. The ad says only what the catalogue says, and the photo is the shop's own.">
-      <h3 style="margin-top:1.2rem">5 · Who approves what</h3>
-      <p>The agent drafts. You approve.</p>
-      <div id="r2-approvals"></div>
-      <label for="r2-approver">Who checks the work?</label>
-      <input id="r2-approver" type="text" placeholder="e.g. I do — the owner approves every ad before it goes out">
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r2-back="1">← Back</button>
-        <button class="btn" type="button" id="r2s2-next">Next: see the blueprint →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r2s3">
-      <h3>6 · Your agent blueprint</h3>
-      <div class="callout"><strong>A design, not a working agent.</strong></div>
-      <div id="r2-blueprint"></div>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r2-back="2">← Back</button>
-        <button class="btn" type="button" id="r2s3-done">Done — go to Room 3 →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ROOM 3 ============ -->
-<section class="page" id="page-room3">
-  <div class="wrap">
-    <div class="wizardbar">
-      <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
-      <div class="progress"><i id="r3-progress" style="width:34%"></i></div>
-      <span class="hint" id="r3-step-label">Room 3 · Step 1 of 3</span>
-    </div>
-    <h2>Room 3 — Execute: your setup plan</h2>
-
-    <div class="screen active" id="r3s1">
-      <h3>1 · What it watches</h3>
-      <p>Name the trigger in one sentence.</p>
-      <div id="r3-triggers"></div>
-      <label for="r3-trigger-text">The trigger, in one sentence</label>
-      <input id="r3-trigger-text" type="text" placeholder="e.g. New catalogue photos arrive">
-      <h3 style="margin-top:1.2rem">2 · What it does</h3>
-      <p>Up to five actions, in order.</p>
-      <div class="dynamic-list" id="r3-actions"></div>
-      <button class="btn small secondary" type="button" id="r3-add-action">+ Add an action</button>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-nav="dashboard">← Dashboard</button>
-        <button class="btn" type="button" id="r3s1-next">Next: limits and the one number →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r3s2">
-      <h3>3 · What it never does alone</h3>
-      <div id="r3-never"></div>
-      <label for="r3-never-add">Add your own limit</label>
-      <input id="r3-never-add" type="text" placeholder="e.g. Never use a photo that isn't ours">
-      <button class="btn small secondary" type="button" id="r3-never-add-btn">+ Add limit</button>
-      <h3 style="margin-top:1.2rem">Authority dials</h3>
-      <div class="fieldrow two">
-        <div><label for="r3-budget">Budget ceiling</label>
-        <input id="r3-budget" type="text" placeholder="e.g. $0 — the agent spends nothing"></div>
-        <div><label for="r3-window">Time window</label>
-        <input id="r3-window" type="text" placeholder="e.g. Weekdays, 7 a.m. – 6 p.m."></div>
-      </div>
-      <label for="r3-escalate">Who it escalates to</label>
-      <input id="r3-escalate" type="text" placeholder="e.g. Me — the owner, by text">
-      <h3 style="margin-top:1.2rem">4 · The one number</h3>
-      <p>Name the measure before you start.</p>
-      <label for="r3-measure">The one number that shows it worked</label>
-      <input id="r3-measure" type="text" placeholder="e.g. Ads posted per week">
-      <div class="fieldrow two">
-        <div><label for="r3-baseline">Where it stands today</label>
-        <input id="r3-baseline" type="text" placeholder="e.g. 0 ads a week — I do them by hand when I can"></div>
-        <div><label for="r3-look">When you look at it</label>
-        <input id="r3-look" type="text" placeholder="e.g. Every Monday morning"></div>
-      </div>
-      <label for="r3-review">Review date — when you decide keep, fix, or stop</label>
-      <input id="r3-review" type="date">
-      <label for="r3-stop">Stopping rule</label>
-      <textarea id="r3-stop" placeholder="e.g. If an ad ever goes out with a wrong price or a claim not in the catalogue, stop and review before continuing."></textarea>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r3-back="1">← Back</button>
-        <button class="btn" type="button" id="r3s2-next">Next: see the setup plan →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r3s3">
-      <h3>5 · Your setup plan</h3>
-      <div class="callout"><strong>A plan, not a built agent.</strong></div>
-      <div id="r3-plan"></div>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r3-back="2">← Back</button>
-        <button class="btn" type="button" id="r3s3-done">Done — see my report →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ REPORT ============ -->
-<section class="page" id="page-report">
-  <div class="wrap">
-    <div class="wizardbar noprint">
-      <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
-      <span class="hint">Your report — print it, or save it as a file.</span>
-    </div>
-    <div class="report" id="report-body"></div>
-    <div class="noprint" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
-      <button class="btn" type="button" id="btn-print">Print / save as PDF</button>
-      <button class="btn secondary" type="button" id="btn-md">Download jobs (.md)</button>
-      <button class="btn secondary" type="button" id="btn-export2">Save my work (.json)</button>
-    </div>
-  </div>
-</section>
-
-<!-- ============ EXAMPLE ============ -->
-<section class="page" id="page-example">
-  <div class="wrap">
-    <div class="wizardbar noprint">
-      <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
-      <span class="hint">Worked example — what "done" looks like.</span>
-    </div>
-    <div class="callout"><strong>Mulholland Grocery, Malvern, Iowa.</strong></div>
-    <div class="report" id="example-body"></div>
-    <div class="noprint" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
-      <button class="btn" type="button" id="btn-example-copy">Use this as my starting point</button>
-      <button class="btn secondary" type="button" data-nav="dashboard">Back to dashboard</button>
-    </div>
-  </div>
-</section>
-
-<div id="selftest-results"></div>
-
-<footer>
-  <div class="wrap">AMuseZing — a free tool from The Black Friday Agency · Your business details never leave your browser.</div>
-</footer>
-
+    </details>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div></header>
+  <template id="booking-destination"><a href="https://calendly.com/upp-moat">Free strategy session</a></template>
+  <main id="main" tabindex="-1"><noscript>Please enable JavaScript to use the planner.</noscript></main>
+  <p id="notice" role="status" class="wrap" hidden></p>
+  <footer class="wrap foot"><span>The Black Friday Agency</span><a href="https://meetmuseforbusiness.com/">Meet Muse for Business <span aria-hidden="true">↗</span></a></footer>
 <script id="cases-data" type="application/json">{
   "source": "muse-business-use-cases-facts.xlsx — 'Use cases' sheet",
   "builtFrom": "/home/hatch/workspace/your_files/muse-use-cases-data/muse-business-use-cases-facts.xlsx",
@@ -1451,6 +1179,5 @@
     }
   ]
 }</script>
-<script src="app.js"></script>
-</body>
-</html>
+  <script src="app.js"></script>
+</body></html>

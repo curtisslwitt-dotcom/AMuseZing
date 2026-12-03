@@ -17,6 +17,7 @@ Output: data/use-cases.json (same directory as this script).
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -282,6 +283,17 @@ def main() -> None:
     }
     out_path = HERE / "use-cases.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Ship the same rows in the offline package and the hosted application.
+    page = HERE.parent / "index.html"
+    embedded = json.dumps(out, indent=2, ensure_ascii=False).replace("<", r"\u003c")
+    html, count = re.subn(
+        r'(<script id="cases-data" type="application/json">).*?(</script>)',
+        lambda match: match[1] + embedded + match[2],
+        page.read_text(encoding="utf-8"), flags=re.S,
+    )
+    if count != 1:
+        raise ValueError("Expected one embedded case library in index.html")
+    page.write_text(html, encoding="utf-8")
     from collections import Counter
     print(f"Wrote {out_path} — {len(cases)} cases")
     print("Evidence:", dict(Counter(c["evidence"] for c in cases)))

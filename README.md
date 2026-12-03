@@ -2,7 +2,9 @@
 
 **A free tool for any business owner: find out what Muse can do for your business, design your first agent, and take the setup plan home — in about 20 minutes, with no account and no download.**
 
-Live demo: https://curtisslwitt-dotcom.github.io/AMuseZing/
+Open the planner: https://meetmuseforbusiness.com/planner
+
+GitHub Pages edition: https://curtisslwitt-dotcom.github.io/AMuseZing/
 
 Muse is Meta's personal AI agent. AMuseZing answers the question every small business owner asks first — "what can it actually do for *my* business?" — with real, documented cases, not promises.
 
@@ -16,7 +18,7 @@ Each room hands its answer to the next, so nothing is typed twice. The visit end
 
 ## Screenshots
 
-![Dashboard — the three rooms](docs/screenshots/dashboard.png)
+![AMuseZing agent planner](docs/screenshots/dashboard.png)
 
 ![The final report — top 3 jobs with the real cases behind them](docs/screenshots/report.png)
 
@@ -24,7 +26,9 @@ Each room hands its answer to the next, so nothing is typed twice. The visit end
 
 ## Run a visit in 20 minutes
 
-Open the link. **Start my visit** → answer four screens in Room 1 (about 7 minutes) → design the agent in Room 2 (about 8 minutes) → write the setup plan in Room 3 (about 5 minutes) → print or save your report. Your work is saved in your browser, so you can stop and resume. A worked example — the grocer, a real reported case — is on the dashboard if you want to see what "done" looks like first.
+Open the link. **Build my agent plan** → answer four screens in Room 1 (about 7 minutes) → design the agent in Room 2 (about 8 minutes) → write the setup plan in Room 3 (about 5 minutes) → print or save your report. Your work is saved in your browser, so you can stop and resume. The grocer’s worked example opens from the photo on the welcome screen if you want to see what "done" looks like first.
+
+Use **Workspace** to export or restore a JSON draft. Existing drafts from the original planner are supported on the same browser and site address. The final report also offers a print/PDF layout and a Markdown jobs download. To move between the hosted editions or devices, download your work and open that JSON file in the other edition. Case details expand on demand.
 
 ## The evidence, in plain words
 
@@ -57,7 +61,7 @@ The 55 documented cases fall into eight functions — the "what eats your time" 
 
 ## How to run it locally
 
-Open `index.html` in a browser. That is all — there is no build step, no server, and nothing to install. Your work is saved in your browser's local storage only; no data is sent to any server.
+Download and unzip the source package, then open `index.html` in a browser. That is all — there is no build step, no server, and nothing to install. Your work is saved in your browser's local storage only; no data is sent to any server.
 
 ## How the data stays honest
 
