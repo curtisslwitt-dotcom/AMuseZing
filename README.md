@@ -2,7 +2,7 @@
 
 **A free tool for any business owner: find out what Muse can do for your business, design your first agent, and take the setup plan home — in about 20 minutes, with no account and no download.**
 
-Open AMuseZing: https://amusezing.curtiss-l-witt.chatgpt.site/
+Open AMuseZing: https://amusezing.app/
 
 GitHub Pages edition: https://curtisslwitt-dotcom.github.io/AMuseZing/
 
