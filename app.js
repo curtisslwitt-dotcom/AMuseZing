@@ -88,12 +88,23 @@
   }
 
   const STORAGE_KEY = 'amusezing-session-v1';
-  const BOOKING = document.getElementById('booking-destination').content.firstElementChild.href;
+  const bookingUrl = new URL(document.getElementById('booking-destination').content.firstElementChild.href);
+  const referral = new URLSearchParams(location.search).get('ref');
+  let fromRobyn = referral === 'robyn' || bookingUrl.searchParams.get('utm_source') === 'robyn';
+  try {
+    if (fromRobyn) localStorage.setItem('amusezing-referral-until', String(Date.now() + 30 * 86400000));
+    else fromRobyn = Number(localStorage.getItem('amusezing-referral-until')) > Date.now();
+  } catch { /* Referral tracking is optional when storage is unavailable. */ }
+  if (fromRobyn) {
+    bookingUrl.searchParams.set('utm_source', 'robyn');
+    bookingUrl.searchParams.set('utm_medium', 'referral');
+  }
+  const BOOKING = bookingUrl.href;
   const PHASES = ['Discover', 'Design', 'Execute'];
   const STEPS = [
     ['business', 0, 'What kind of business do you run?', 'A few words will help us find relevant examples.'],
     ['priorities', 0, 'Where does your time go?', 'Choose up to three areas you would like help with.'],
-    ['matches', 0, 'Which examples feel familiar?', 'Star up to three cases. We’ll fill any open spots on your shortlist with the closest examples.'],
+    ['matches', 0, 'What could Muse do for you?', 'Explore the examples below. Star the jobs you’d like to try first.'],
     ['shortlist', 0, 'Make these jobs your own.', 'Put your first choice at the top. Add the time you spend today if you know it.'],
     ['job', 1, 'Which job should Muse take first?', 'Choose one job to turn into a blueprint.'],
     ['inputs', 1, 'What will Muse work from?', 'Choose the materials you can give Muse for this job.'],
@@ -244,7 +255,10 @@
   }
   function home() {
     const resume = session.started;
-    return '<section class="welcome wrap"><div class="welcome-copy"><p class="eyebrow"><span></span>Muse agent planner</p><h1>Find the first job <em>Muse can take</em> off your plate.</h1><p class="intro">Start with the work that eats up your week. Leave with a blueprint for one AI agent, including where it needs your OK.</p><div class="cta-row">'+button((resume?(session.cursor==='report'?'Open my plan':'Resume my plan'):'Build my agent plan'),'start')+'</div><p class="micro">About 20 minutes <span>·</span> No account needed</p></div>'+
+    const start = resume
+      ? '<div class="cta-row">'+button(session.cursor==='report'?'Open my plan':'Resume my visit','start')+'</div>'
+      : '<form class="industry-start">'+field('What kind of business do you run?','industry',session.industry,'e.g. Grocery store, roofing company, salon',{required:true})+'<button type="submit" class="button">Show me examples</button></form>';
+    return '<section class="welcome wrap"><div class="welcome-copy"><p class="eyebrow"><span></span>AMuseZing for business owners</p><h1>What could <em>Muse do</em> for my business?</h1><p class="intro">Explore jobs other businesses have tried with Muse. Pick one that fits yours and see how you could put it to work.</p>'+start+'<p class="micro">Free to use <span>·</span> No Muse account needed</p></div>'+
       '<button class="hero-art" type="button" data-action="example" aria-label="See the finished grocer example"><img src="assets/planning.webp" alt="A business owner arranging the steps of a workflow on a desk"><span class="caption"><span class="gold-rule"></span><span>Worked example · A grocer’s weekly ad</span></span></button></section>'+
       '<div class="phase-strip"><ol class="wrap">'+['Find three jobs','Design one agent','Set the ground rules'].map((s,i)=>'<li><span class="phase-num">0'+(i+1)+'</span><div><span class="phase-name">'+PHASES[i]+'</span><strong>'+s+'</strong></div></li>').join('')+'</ol></div>';
   }
@@ -262,7 +276,7 @@
         const limits = cases.filter(row => row.kind === 'limit');
         return (fallback?'<p class="note">We found no direct match. These examples have the strongest evidence in the library.</p>':'')+
           (missing.length?'<p class="note">No documented job for '+h(missing.join(', '))+'.</p>':'')+
-          '<div class="cases">'+groups.slice(0,visibleMatches).map(groupCard).join('')+'</div>'+
+          '<p class="filter-line"><span>'+h(session.industry)+'</span> '+button('Refine by task','refine','text-btn')+'</p><div class="cases">'+groups.slice(0,visibleMatches).map(groupCard).join('')+'</div>'+
           (groups.length>visibleMatches ? button('Show more examples','more','text-btn'):'')+
           '<details class="disclosure"><summary>Where Muse has limits</summary>'+limits.map(c=>'<details><summary>'+h(c.useCase)+'</summary>'+caseEvidence(c)+'</details>').join('')+'</details>';
       }
@@ -364,7 +378,7 @@
   }
   function render(focus=false) {
     main.innerHTML = view==='home' ? home() : view==='report' || view==='example' ? report(view==='example') : workspace();
-    document.title = (view==='home'?'Your Muse agent planner':view==='example'?'Grocer example':view==='report'?'Your agent plan':STEPS[pages.indexOf(view)][2])+' | AMuseZing';
+    document.title = (view==='home'?'What could Muse do for my business?':view==='example'?'Grocer example':view==='report'?'Your agent plan':STEPS[pages.indexOf(view)][2])+' | AMuseZing';
     if (focus) { main.focus({preventScroll:true}); window.scrollTo(0,0); }
   }
   function go(destination) {
@@ -395,6 +409,7 @@
   }
   function next() {
     const b = session.blueprint;
+    if (view==='home' || view==='business') return go('matches');
     if (view==='priorities' && !session.notSure && !session.functions.length) return showError('Choose an area or select “I’m not sure yet.”');
     if (view==='matches') buildShortlist();
     if (view==='inputs' && !b.inputs.length) return showError('Choose a source or add your own.');
@@ -511,7 +526,10 @@
     switch (action) {
       case 'start': return go(session.started?session.cursor:'business');
       case 'home': case 'example': return go(action);
-      case 'back': return go(pages[pages.indexOf(view)-1] || 'home');
+      case 'refine': return go('priorities');
+      case 'back': if (view==='matches') return go('business');
+        if (view==='priorities') return go('matches');
+        return go(pages[pages.indexOf(view)-1] || 'home');
       case 'more': visibleMatches+=3;render();return;
       case 'add-line': {
         const [obj,key,max]=listTarget();if (!obj[key].length) obj[key].push('');

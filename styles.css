@@ -225,3 +225,8 @@ dd ol {padding-left:1.15rem}
   .booking .eyebrow,.booking p {display:none}
   .report-head {margin-bottom:2pt}
 }
+
+.industry-start {max-width:29rem;margin-top:1.25rem}
+.industry-start .field {margin-bottom:.65rem}
+.filter-line {display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.75rem}
+.filter-line>span {font-weight:650;overflow-wrap:anywhere}

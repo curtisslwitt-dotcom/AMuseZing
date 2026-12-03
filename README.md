@@ -2,7 +2,7 @@
 
 **A free tool for any business owner: find out what Muse can do for your business, design your first agent, and take the setup plan home — in about 20 minutes, with no account and no download.**
 
-Open the planner: https://meetmuseforbusiness.com/planner
+Open AMuseZing: https://amusezing.curtiss-l-witt.chatgpt.site/
 
 GitHub Pages edition: https://curtisslwitt-dotcom.github.io/AMuseZing/
 
@@ -26,7 +26,7 @@ Each room hands its answer to the next, so nothing is typed twice. The visit end
 
 ## Run a visit in 20 minutes
 
-Open the link. **Build my agent plan** → answer four screens in Room 1 (about 7 minutes) → design the agent in Room 2 (about 8 minutes) → write the setup plan in Room 3 (about 5 minutes) → print or save your report. Your work is saved in your browser, so you can stop and resume. The grocer’s worked example opens from the photo on the welcome screen if you want to see what "done" looks like first.
+Enter an industry on the welcome screen and choose **Show me examples**. Browse the results immediately, or use **Refine by task** to focus on a business function. Star relevant examples to make a shortlist. Owners who want a setup plan can continue through Design and Execute, then print or save their report. Your work is saved in your browser, so you can stop and resume. The grocer’s worked example opens from the photo on the welcome screen if you want to see what "done" looks like first.
 
 Use **Workspace** to export or restore a JSON draft. Existing drafts from the original planner are supported on the same browser and site address. The final report also offers a print/PDF layout and a Markdown jobs download. To move between the hosted editions or devices, download your work and open that JSON file in the other edition. Case details expand on demand.
 
