@@ -24,8 +24,8 @@
   <div class="hero">
     <div class="wrap">
       <h1>What can <span>Muse</span> do for you?</h1>
-      <p>Find out in about 20 minutes — then design your first agent and take the plan home. Muse is Meta's personal AI agent. This tool shows what it actually did for real small businesses like yours.</p>
-      <p class="sub">Free. No account. No download. Your business details never leave your browser.</p>
+      <p>Find out in about 5 minutes — then design your first agent.</p>
+      <p class="sub">Free. No account. No download.</p>
       <p style="margin-top:1.1rem"><button class="btn" id="btn-start" type="button">Start my visit</button>
       <button class="btn secondary" id="btn-resume" type="button" style="display:none">Resume where I left off</button></p>
     </div>
@@ -44,30 +44,30 @@
     <div class="roomgrid">
       <div class="card roomcard">
         <h3><span class="num">1</span> Discover</h3>
-        <p>What can Muse do for <em>your</em> business? Matched to real businesses like yours, with the evidence shown.</p>
+        <p>Real businesses like yours.</p>
         <p class="status todo" id="status-r1">Not started</p>
-        <p class="hint">About 7 minutes</p>
+        <p class="hint">About 2 minutes</p>
         <button class="btn small" type="button" data-open-room="1">Open Room 1</button>
       </div>
       <div class="card roomcard">
         <h3><span class="num">2</span> Design</h3>
-        <p>Pick your top job and design your first agent the process-mapping way — inputs, steps, output, approvals.</p>
+        <p>Pick a job. Map it. Design your agent.</p>
         <p class="status todo" id="status-r2">Not started</p>
-        <p class="hint">About 8 minutes</p>
+        <p class="hint">About 2 minutes</p>
         <button class="btn small" type="button" data-open-room="2">Open Room 2</button>
       </div>
       <div class="card roomcard">
         <h3><span class="num">3</span> Execute</h3>
-        <p>The setup plan that runs the agent: what it watches, what it does, what it never does without you.</p>
+        <p>What it watches, does, and never does alone.</p>
         <p class="status todo" id="status-r3">Not started</p>
-        <p class="hint">About 5 minutes</p>
+        <p class="hint">About 1 minute</p>
         <button class="btn small" type="button" data-open-room="3">Open Room 3</button>
       </div>
     </div>
 
     <div class="examplebox">
       <h3>See what "done" looks like — the grocer</h3>
-      <p><strong>Real reported case.</strong> Tom Mulholland runs a small grocery in Malvern, Iowa. His Muse turned catalogue photos into social ads in 15 minutes — work that used to take hours of typing. <a href="https://nypost.com/2026/09/29/tech/meta-releases-new-secret-weapon-muse-assistant-aimed-at-small-businesses/" target="_blank" rel="noopener">Source: New York Post, Sep 29, 2026</a></p>
+      <p>Tom Mulholland's Muse turned catalogue photos into social ads in 15 minutes.</p>
       <button class="btn small" type="button" id="btn-example">Open the grocer example</button>
     </div>
 
@@ -78,7 +78,6 @@
       <button class="btn ghost" type="button" id="btn-startover">Start over</button>
     </div>
 
-    <p class="privacy">Your business details never leave your browser. There is no account, no tracking, and no email capture in this tool. Your work is saved on this device only, and you can delete it any time with Start over.</p>
   </div>
 </section>
 
@@ -87,60 +86,43 @@
   <div class="wrap">
     <div class="wizardbar">
       <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
-      <div class="progress"><i id="r1-progress" style="width:25%"></i></div>
-      <span class="hint" id="r1-step-label">Room 1 · Step 1 of 4</span>
+      <div class="progress"><i id="r1-progress" style="width:50%"></i></div>
+      <span class="hint" id="r1-step-label">Room 1 · Step 1 of 2</span>
     </div>
     <h2>Room 1 — Discover: what can Muse do for you?</h2>
-    <p class="hint">Every case below is a real, documented use of Muse, shown as reported — never as a promise about your business. Each card shows its evidence, in plain words, with the source linked.</p>
 
     <div class="screen active" id="r1s1">
       <h3>1 · Your business</h3>
-      <label for="biz-name">Business name <span class="hint">(optional)</span></label>
-      <input id="biz-name" type="text" placeholder="e.g. Mulholland Grocery" autocomplete="organization">
       <label for="biz-industry">Your industry</label>
       <div class="chips" id="industry-chips"></div>
       <input id="biz-industry" type="text" placeholder="Type your industry, or pick a chip above" autocomplete="off">
       <label for="biz-specialty">What do you specialize in? <span class="hint">(one line)</span></label>
       <input id="biz-specialty" type="text" placeholder="e.g. A small-town grocery with a printed catalogue">
+      <h3 style="margin-top:1.2rem">What eats your time?</h3>
+      <p>Pick up to 3 — or "Not sure".</p>
+      <div id="function-list"></div>
+      <label class="checkline"><input type="checkbox" id="func-notsure"> <span><strong>Not sure — show me everything</strong></span></label>
       <div class="navrow">
         <span></span>
-        <button class="btn" type="button" id="r1s1-next">Next: what eats your time →</button>
+        <button class="btn" type="button" id="r1s1-next">Next: see my matches →</button>
       </div>
     </div>
 
     <div class="screen" id="r1s2">
-      <h3>2 · What eats your time?</h3>
-      <p>Pick up to 3. Or pick "Not sure" — that is a finding, not a failure, and you will still get matches.</p>
-      <div id="function-list"></div>
-      <label class="checkline"><input type="checkbox" id="func-notsure"> <span><strong>Not sure — show me everything</strong><br><small>See matches from all eight functions, ranked by evidence.</small></span></label>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r1-back="1">← Back</button>
-        <button class="btn" type="button" id="r1s2-next">Next: see my matches →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r1s3">
-      <h3>3 · Your matches</h3>
-      <p>Star the cases that feel like your business. Stars shape your top 3 jobs on the next screen.</p>
+      <h3>2 · Your matches</h3>
+      <p>Star the ones that fit.</p>
       <div id="r1-nocase"></div>
       <div id="r1-matches"></div>
       <div class="limitbox" id="r1-limits" style="display:none">
         <h4>Honest limits — what Muse can't do (yet)</h4>
         <div id="r1-limits-body"></div>
       </div>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r1-back="2">← Back</button>
-        <button class="btn" type="button" id="r1s3-next">Next: my top 3 Muse jobs →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r1s4">
-      <h3>4 · Your top 3 Muse jobs</h3>
-      <p>Confirm or reorder the list, write each job in your own words, and write how many hours each job takes you today. The hours are yours — the tool shows them next to the case's reported time. Any gap is your own arithmetic, never a promise.</p>
+      <h3 style="margin-top:1.2rem">Your top 3 Muse jobs</h3>
+      <p>Your jobs, your words, your hours.</p>
       <div id="r1-jobs"></div>
       <div class="navrow">
-        <button class="btn secondary" type="button" data-r1-back="3">← Back</button>
-        <button class="btn" type="button" id="r1s4-done">Done — go to Room 2 →</button>
+        <button class="btn secondary" type="button" data-r1-back="1">← Back</button>
+        <button class="btn" type="button" id="r1s2-done">Done — go to Room 2 →</button>
       </div>
     </div>
   </div>
@@ -151,78 +133,55 @@
   <div class="wrap">
     <div class="wizardbar">
       <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
-      <div class="progress"><i id="r2-progress" style="width:17%"></i></div>
-      <span class="hint" id="r2-step-label">Room 2 · Step 1 of 6</span>
+      <div class="progress"><i id="r2-progress" style="width:34%"></i></div>
+      <span class="hint" id="r2-step-label">Room 2 · Step 1 of 3</span>
     </div>
     <h2>Room 2 — Design: your first agent</h2>
-    <p class="hint">A job is a process, and a process can be mapped before anything is built. The agent is a decision support tool, not a decision-maker: it prepares, you decide.</p>
 
     <div class="screen active" id="r2s1">
       <h3>1 · Pick the job</h3>
-      <p>Your top-ranked job is already picked. Choose a different one, or type your own.</p>
+      <p>Pick one — or type your own.</p>
       <div id="r2-job-list"></div>
       <label for="r2-job-custom">Or type a different job</label>
       <input id="r2-job-custom" type="text" placeholder="e.g. Answer new-customer emails the same day">
+      <h3 style="margin-top:1.2rem">2 · What goes in</h3>
+      <div id="r2-inputs"></div>
+      <label for="r2-inputs-note">What exactly is the agent given?</label>
+      <textarea id="r2-inputs-note" placeholder="e.g. The catalogue photos and the words already in the catalogue — the agent uses only words already in the brief, and never invents a price or an offer."></textarea>
+      <h3 style="margin-top:1.2rem">3 · The steps, in order</h3>
+      <p>Six steps max, in plain words.</p>
+      <div class="dynamic-list" id="r2-steps"></div>
+      <button class="btn small secondary" type="button" id="r2-add-step">+ Add a step</button>
       <div class="navrow">
         <button class="btn secondary" type="button" data-nav="dashboard">← Dashboard</button>
-        <button class="btn" type="button" id="r2s1-next">Next: what goes in →</button>
+        <button class="btn" type="button" id="r2s1-next">Next: output and approval →</button>
       </div>
     </div>
 
     <div class="screen" id="r2s2">
-      <h3>2 · What goes in</h3>
-      <p>Where does the information live, and what exactly is the agent given? If a step can't be described, the agent can't be built yet — say so here instead of papering over it.</p>
-      <div id="r2-inputs"></div>
-      <label for="r2-inputs-note">What exactly is the agent given?</label>
-      <textarea id="r2-inputs-note" placeholder="e.g. The catalogue photos and the words already in the catalogue — the agent uses only words already in the brief, and never invents a price or an offer."></textarea>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r2-back="1">← Back</button>
-        <button class="btn" type="button" id="r2s2-next">Next: the steps →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r2s3">
-      <h3>3 · The steps, in order</h3>
-      <p>Up to six steps, in plain words. What does the business do first?</p>
-      <div class="dynamic-list" id="r2-steps"></div>
-      <button class="btn small secondary" type="button" id="r2-add-step">+ Add a step</button>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r2-back="2">← Back</button>
-        <button class="btn" type="button" id="r2s3-next">Next: what comes out →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r2s4">
       <h3>4 · What comes out</h3>
       <label for="r2-output">The deliverable</label>
       <input id="r2-output" type="text" placeholder="e.g. A finished ad, ready to post">
       <label for="r2-good">What good looks like — in one line</label>
       <input id="r2-good" type="text" placeholder="e.g. The ad says only what the catalogue says, and the photo is the shop's own.">
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r2-back="3">← Back</button>
-        <button class="btn" type="button" id="r2s4-next">Next: who approves what →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r2s5">
-      <h3>5 · Who approves what</h3>
-      <p>The agent drafts. The owner approves. Nothing goes out without the owner.</p>
+      <h3 style="margin-top:1.2rem">5 · Who approves what</h3>
+      <p>The agent drafts. You approve.</p>
       <div id="r2-approvals"></div>
       <label for="r2-approver">Who checks the work?</label>
       <input id="r2-approver" type="text" placeholder="e.g. I do — the owner approves every ad before it goes out">
       <div class="navrow">
-        <button class="btn secondary" type="button" data-r2-back="4">← Back</button>
-        <button class="btn" type="button" id="r2s5-next">Next: see the blueprint →</button>
+        <button class="btn secondary" type="button" data-r2-back="1">← Back</button>
+        <button class="btn" type="button" id="r2s2-next">Next: see the blueprint →</button>
       </div>
     </div>
 
-    <div class="screen" id="r2s6">
+    <div class="screen" id="r2s3">
       <h3>6 · Your agent blueprint</h3>
-      <div class="callout"><strong>This is a design, not a working agent.</strong> Building and setting it up is the Strategy Session work — the final report says that next to the call to action.</div>
+      <div class="callout"><strong>A design, not a working agent.</strong></div>
       <div id="r2-blueprint"></div>
       <div class="navrow">
-        <button class="btn secondary" type="button" data-r2-back="5">← Back</button>
-        <button class="btn" type="button" id="r2s6-done">Done — go to Room 3 →</button>
+        <button class="btn secondary" type="button" data-r2-back="2">← Back</button>
+        <button class="btn" type="button" id="r2s3-done">Done — go to Room 3 →</button>
       </div>
     </div>
   </div>
@@ -233,48 +192,29 @@
   <div class="wrap">
     <div class="wizardbar">
       <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
-      <div class="progress"><i id="r3-progress" style="width:17%"></i></div>
-      <span class="hint" id="r3-step-label">Room 3 · Step 1 of 6</span>
+      <div class="progress"><i id="r3-progress" style="width:34%"></i></div>
+      <span class="hint" id="r3-step-label">Room 3 · Step 1 of 3</span>
     </div>
     <h2>Room 3 — Execute: your setup plan</h2>
-    <p class="hint">You decide; the agent executes the approved plan. Sense, decide, act, check — the agent watches for something, does the agreed thing, and you check the result.</p>
 
     <div class="screen active" id="r3s1">
-      <h3>1 · Pick the blueprint</h3>
-      <p>The blueprint from Room 2 is already selected. There is one blueprint per visit, by design, so the report stays to one page.</p>
-      <div id="r3-blueprint-pick"></div>
+      <h3>1 · What it watches</h3>
+      <p>Name the trigger in one sentence.</p>
+      <div id="r3-triggers"></div>
+      <label for="r3-trigger-text">The trigger, in one sentence</label>
+      <input id="r3-trigger-text" type="text" placeholder="e.g. New catalogue photos arrive">
+      <h3 style="margin-top:1.2rem">2 · What it does</h3>
+      <p>Up to five actions, in order.</p>
+      <div class="dynamic-list" id="r3-actions"></div>
+      <button class="btn small secondary" type="button" id="r3-add-action">+ Add an action</button>
       <div class="navrow">
         <button class="btn secondary" type="button" data-nav="dashboard">← Dashboard</button>
-        <button class="btn" type="button" id="r3s1-next">Next: what it watches →</button>
+        <button class="btn" type="button" id="r3s1-next">Next: limits and the one number →</button>
       </div>
     </div>
 
     <div class="screen" id="r3s2">
-      <h3>2 · What it watches</h3>
-      <p>Pick a trigger kind, then name the trigger in one sentence.</p>
-      <div id="r3-triggers"></div>
-      <label for="r3-trigger-text">The trigger, in one sentence</label>
-      <input id="r3-trigger-text" type="text" placeholder="e.g. New catalogue photos arrive">
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r3-back="1">← Back</button>
-        <button class="btn" type="button" id="r3s2-next">Next: what it does →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r3s3">
-      <h3>3 · What it does</h3>
-      <p>Up to five action steps, in order — what the agent does when the trigger fires.</p>
-      <div class="dynamic-list" id="r3-actions"></div>
-      <button class="btn small secondary" type="button" id="r3-add-action">+ Add an action</button>
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r3-back="2">← Back</button>
-        <button class="btn" type="button" id="r3s3-next">Next: what it never does alone →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r3s4">
-      <h3>4 · What it never does alone</h3>
-      <p>These five are pre-filled. The agent executes exactly what was approved, nothing more. To remove one, type a reason — a default is never dropped by accident.</p>
+      <h3>3 · What it never does alone</h3>
       <div id="r3-never"></div>
       <label for="r3-never-add">Add your own limit</label>
       <input id="r3-never-add" type="text" placeholder="e.g. Never use a photo that isn't ours">
@@ -288,15 +228,8 @@
       </div>
       <label for="r3-escalate">Who it escalates to</label>
       <input id="r3-escalate" type="text" placeholder="e.g. Me — the owner, by text">
-      <div class="navrow">
-        <button class="btn secondary" type="button" data-r3-back="3">← Back</button>
-        <button class="btn" type="button" id="r3s4-next">Next: the one number →</button>
-      </div>
-    </div>
-
-    <div class="screen" id="r3s5">
-      <h3>5 · The one number</h3>
-      <p>Name the measure before starting — written now, or you will never stop. What shows it worked, when you look at it, and when you stop.</p>
+      <h3 style="margin-top:1.2rem">4 · The one number</h3>
+      <p>Name the measure before you start.</p>
       <label for="r3-measure">The one number that shows it worked</label>
       <input id="r3-measure" type="text" placeholder="e.g. Ads posted per week">
       <div class="fieldrow two">
@@ -310,18 +243,18 @@
       <label for="r3-stop">Stopping rule</label>
       <textarea id="r3-stop" placeholder="e.g. If an ad ever goes out with a wrong price or a claim not in the catalogue, stop and review before continuing."></textarea>
       <div class="navrow">
-        <button class="btn secondary" type="button" data-r3-back="4">← Back</button>
-        <button class="btn" type="button" id="r3s5-next">Next: see the setup plan →</button>
+        <button class="btn secondary" type="button" data-r3-back="1">← Back</button>
+        <button class="btn" type="button" id="r3s2-next">Next: see the setup plan →</button>
       </div>
     </div>
 
-    <div class="screen" id="r3s6">
-      <h3>6 · Your setup plan</h3>
-      <div class="callout"><strong>This is a plan, not a built agent.</strong> Setting the agent up is the consulting work — the final report says that next to the call to action. Any builder should be able to set it up from this page without guessing.</div>
+    <div class="screen" id="r3s3">
+      <h3>5 · Your setup plan</h3>
+      <div class="callout"><strong>A plan, not a built agent.</strong></div>
       <div id="r3-plan"></div>
       <div class="navrow">
-        <button class="btn secondary" type="button" data-r3-back="5">← Back</button>
-        <button class="btn" type="button" id="r3s6-done">Done — see my report →</button>
+        <button class="btn secondary" type="button" data-r3-back="2">← Back</button>
+        <button class="btn" type="button" id="r3s3-done">Done — see my report →</button>
       </div>
     </div>
   </div>
@@ -350,7 +283,7 @@
       <button class="back" type="button" data-nav="dashboard">← Dashboard</button>
       <span class="hint">Worked example — what "done" looks like.</span>
     </div>
-    <div class="callout"><strong>Real reported case.</strong> This example is built from a real reported case in the use-case file — Mulholland Grocery, Tom Mulholland, Malvern, Iowa — with its sources linked. The numbers are the numbers the source reported. Nothing here is invented, and no real client's private facts are used.</div>
+    <div class="callout"><strong>Mulholland Grocery, Malvern, Iowa.</strong></div>
     <div class="report" id="example-body"></div>
     <div class="noprint" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
       <button class="btn" type="button" id="btn-example-copy">Use this as my starting point</button>
@@ -369,7 +302,7 @@
   "source": "muse-business-use-cases-facts.xlsx — 'Use cases' sheet",
   "builtFrom": "/home/hatch/workspace/your_files/muse-use-cases-data/muse-business-use-cases-facts.xlsx",
   "caseCount": 55,
-  "note": "Results are as reported by the source, not verified. Evidence labels are shown on every card. Rows with kind 'limit' are honest limits, not jobs, and are never ranked as matches.",
+  "note": "Results are as reported by the source, not verified. Evidence labels are internal only and are never shown on the site. Rows with kind 'limit' are honest limits, not jobs, and are never ranked as matches.",
   "cases": [
     {
       "caseId": "c01",

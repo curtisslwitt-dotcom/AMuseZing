@@ -243,31 +243,11 @@
     var resume = $('btn-resume');
     if (resume) resume.style.display = (session.jobs.length || session.blueprint || session.plan) ? '' : 'none';
   }
-  function evidenceBadge(c) {
-    var cls = c.evidenceRank <= 2 ? 'strong' : (c.evidenceRank >= 6 ? 'weak' : '');
-    return '<span class="evidence ' + cls + '">' + esc(c.evidence) + '</span>';
-  }
-  function resultText(c) {
-    if (!c.resultAsReported) return '<span class="meta">No time reported</span>';
-    var t = c.resultAsReported;
-    if (/\(reported\)\s*$/i.test(t)) return esc(t);
-    return esc(t) + ' <span class="meta">(as reported)</span>';
-  }
   function caseCardHTML(card, starred) {
     var p = card.primary;
-    var others = card.rows.slice(1).map(function (r) {
-      return '<div class="subrow"><strong>Also from this business:</strong> ' + esc(r.useCase) +
-        ' — ' + resultText(r) + ' ' + evidenceBadge(r) +
-        ' · <a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">Source</a></div>';
-    }).join('');
     return '<div class="matchcard' + (starred ? ' starred' : '') + '" data-group="' + esc(card.group) + '">' +
-      '<div>' + evidenceBadge(p) + ' <span class="meta">' + esc(p.function) + ' · verified ' + esc(p.verified) + '</span></div>' +
       '<h4>' + esc(p.useCase) + '</h4>' +
       '<p><strong>' + esc(card.groupLabel) + '</strong></p>' +
-      '<p>' + esc(p.whatTheyDo) + '</p>' +
-      '<p class="result">Result: ' + resultText(p) + '</p>' +
-      '<p class="meta">Source: <a href="' + esc(p.sourceUrl) + '" target="_blank" rel="noopener">' + esc(p.sourceUrl) + '</a></p>' +
-      others +
       '<button class="btn small secondary starbtn" type="button" data-star-group="' + esc(card.group) + '">' +
       (starred ? '★ Starred — this is like my business' : '☆ Star this case') + '</button>' +
       '</div>';
@@ -291,7 +271,6 @@
     }).join('');
   }
   function collectR1S1() {
-    session.businessName = $('biz-name').value.trim();
     session.industry = $('biz-industry').value.trim();
     session.specialty = $('biz-specialty').value.trim();
   }
@@ -306,9 +285,8 @@
     r1Match = matchCases();
     var noCase = $('r1-nocase');
     noCase.innerHTML = r1Match.noCaseFunctions.length
-      ? '<div class="callout"><strong>No documented case for this yet:</strong> ' +
-        r1Match.noCaseFunctions.map(esc).join(', ') +
-        '. The matches below come from the closest functions instead — nothing here is invented.</div>'
+      ? '<div class="callout"><strong>No documented case for:</strong> ' +
+        r1Match.noCaseFunctions.map(esc).join(', ') + '.</div>'
       : '';
     $('r1-matches').innerHTML = r1Match.cards.map(function (card) {
       return caseCardHTML(card, session.starred.indexOf(card.group) !== -1);
@@ -317,9 +295,7 @@
     if (r1Match.limits.length) {
       lim.style.display = '';
       $('r1-limits-body').innerHTML = r1Match.limits.map(function (c) {
-        return '<p><strong>' + esc(c.useCase) + '.</strong> ' + esc(c.whatTheyDo) +
-          ' <span class="meta">' + evidenceBadge(c) + ' · <a href="' + esc(c.sourceUrl) +
-          '" target="_blank" rel="noopener">Source</a></span></p>';
+        return '<p><strong>' + esc(c.useCase) + '.</strong></p>';
       }).join('');
     } else { lim.style.display = 'none'; }
   }
@@ -337,10 +313,12 @@
       });
     }
     session.jobs = picked.map(function (card, i) {
-      var prev = (session.jobs || []).filter(function (j) { return j.title === card.primary.useCase; })[0];
+      var prev = (session.jobs || []).filter(function (j) {
+        return j.cases && j.cases.length && card.rows.some(function (r) { return r.caseId === j.cases[0]; });
+      })[0];
       return {
         id: 'job-' + (i + 1), rank: i + 1,
-        title: card.primary.useCase,
+        title: prev ? prev.title : card.primary.useCase,
         function: card.primary.function,
         hoursToday: prev ? prev.hoursToday : '',
         cases: card.rows.map(function (r) { return r.caseId; })
@@ -351,13 +329,12 @@
     $('r1-jobs').innerHTML = session.jobs.map(function (job, i) {
       var cases = job.cases.map(function (id) { return CASES_BY_ID[id]; }).filter(Boolean);
       var caseLines = cases.map(function (c) {
-        return '<li>' + esc(c.business) + ' — ' + esc(c.useCase) + ' (' + esc(c.evidence) +
-          ') · <a href="' + esc(c.sourceUrl) + '" target="_blank" rel="noopener">Source</a></li>';
+        return '<li>' + esc(c.business) + ' — ' + esc(c.useCase) + '</li>';
       }).join('');
       return '<div class="jobrow"><div class="rank">Job ' + (i + 1) + '</div>' +
         '<label>Job, in your own words</label>' +
         '<input type="text" data-job-title="' + job.id + '" value="' + esc(job.title) + '">' +
-        '<label>Hours this job takes you today <span class="hint">(your number — a week, a day, or per job; say which)</span></label>' +
+        '<label>Hours this job takes you today <span class="hint">(your number)</span></label>' +
         '<input type="text" data-job-hours="' + job.id + '" value="' + esc(job.hoursToday) + '" placeholder="e.g. 4 hours a week">' +
         '<p class="hint">Behind this job:</p><ul class="tight">' + caseLines + '</ul></div>';
     }).join('');
@@ -455,13 +432,6 @@
   }
 
   /* ---------- Room 3 ---------- */
-  function renderR3Pick() {
-    var bp = session.blueprint;
-    $('r3-blueprint-pick').innerHTML = bp && bp.jobTitle
-      ? '<div class="card"><strong>' + esc(bp.jobTitle) + '</strong><br><span class="hint">' +
-        (bp.steps || []).length + ' steps · output: ' + esc(bp.output || '—') + '</span></div>'
-      : '<div class="notdone">No blueprint yet — <button class="btn small" type="button" data-open-room="2">design your first agent</button></div>';
-  }
   function renderTriggers() {
     var p = session.plan || {};
     $('r3-triggers').innerHTML = TRIGGER_KINDS.map(function (t) {
@@ -477,8 +447,7 @@
         '<span>' + esc(item.text) + (item.removed ? ' <em>(removed — ' + esc(item.reason || 'no reason given') + ')</em>' : '') + '</span></div>' +
         (item.removed ? '' : '');
     }).join('') +
-    '<p class="hint">Uncheck one only by typing a reason below — a default is never dropped by accident.</p>' +
-    '<label for="r3-never-reason">Reason for removing a default (only if you unchecked one)</label>' +
+    '<label for="r3-never-reason">Reason for removing</label>' +
     '<input id="r3-never-reason" type="text" placeholder="e.g. We already approve every post in a shared doc">';
   }
   function collectPlan() {
@@ -536,9 +505,7 @@
       html += session.jobs.map(function (job, i) {
         var cases = job.cases.map(function (id) { return CASES_BY_ID[id]; }).filter(Boolean);
         var caseLines = cases.map(function (c) {
-          return '<li>' + esc(c.business) + ' — ' + esc(c.useCase) + ' · ' + esc(c.evidence) +
-            ' · Result (as reported): ' + resultText(c) +
-            ' · <a href="' + esc(c.sourceUrl) + '" target="_blank" rel="noopener">Source</a></li>';
+          return '<li>' + esc(c.business) + ' — ' + esc(c.useCase) + '</li>';
         }).join('');
         return '<div class="jobrow"><div class="rank">Job ' + (i + 1) + ' — ' + esc(job.title) + '</div>' +
           '<p class="hint">' + esc(job.function) + ' · Your hours today: ' + esc(job.hoursToday || 'not recorded') + '</p>' +
@@ -550,9 +517,7 @@
     html += '<h3>Your first agent</h3>' + blueprintHTML(session.blueprint);
     html += '<h3>Your setup plan</h3>' + planHTML(session.plan);
     html += '<div class="cta-block"><h3>Found a job Muse could take off your plate?</h3>' +
-      '<p>Book a free Strategy Session and we will set up your first agent together.</p>' +
       '<a class="btn" id="cta-link" href="' + BOOKING_LINK + '">Book a free Strategy Session</a></div>';
-    html += '<p class="hint">Every case in this report is shown as reported by its source, never as a promise about your business. No result here is guaranteed.</p>';
     return html;
   }
   function renderReport() { $('report-body').innerHTML = reportHTML(); }
@@ -567,7 +532,7 @@
       job.cases.forEach(function (id) {
         var c = CASES_BY_ID[id];
         if (!c) return;
-        lines.push('- ' + c.business + ' — ' + c.useCase + ' (' + c.evidence + '). Result as reported: ' + c.resultAsReported + '. Source: ' + c.sourceUrl);
+        lines.push('- ' + c.business + ' — ' + c.useCase);
       });
       lines.push('');
     });
@@ -601,7 +566,7 @@
       inputs: ['Photos', 'Files'],
       inputsNote: 'The catalogue photos and the words already in the catalogue — the agent uses only words already in the brief, and never invents a price or an offer.',
       steps: ['Read the photo and the catalogue words', 'Draft the ad in the shop\u2019s voice', 'Make the image from the photo', 'Put the finished ad in the approval file'],
-      output: 'A finished ad, ready to post, in about 15 minutes — the time the case reported.',
+      output: 'A finished ad, ready to post, in about 15 minutes.',
       goodLooksLike: 'The ad says only what the catalogue says, and the photo is the shop\u2019s own.',
       approvals: APPROVAL_DEFAULTS.slice(),
       approver: 'The owner approves every ad before it goes out — the agent never posts alone.'
@@ -746,16 +711,13 @@
       r.readAsText(f);
     });
 
-    /* Room 1 */
+    /* Room 1 — two screens: your business, then matches + jobs */
     $('industry-chips').addEventListener('click', function (e) {
       var b = e.target.closest('[data-kw]'); if (!b) return;
       $('biz-industry').value = b.getAttribute('data-kw');
       renderIndustryChips();
     });
     $('biz-industry').addEventListener('input', renderIndustryChips);
-    $('r1s1-next').addEventListener('click', function () {
-      collectR1S1(); save(); showScreen('r1', 2, 4);
-    });
     $('function-list').addEventListener('change', function () {
       var n = document.querySelectorAll('#function-list input:checked').length;
       if (n > 3) { window.alert('Pick up to 3 — the tool works best on a short list.'); }
@@ -763,42 +725,34 @@
     $('func-notsure').addEventListener('change', function (e) {
       if (e.target.checked) document.querySelectorAll('#function-list input').forEach(function (cb) { cb.checked = false; });
     });
-    $('r1s2-next').addEventListener('click', function () {
-      collectR1S2();
+    $('r1s1-next').addEventListener('click', function () {
+      collectR1S1(); collectR1S2();
       if (!session.notSure) {
         session.functions = session.functions.slice(0, 3);
         if (!session.functions.length) { window.alert('Pick up to 3 functions, or tick "Not sure".'); return; }
       }
-      save(); renderMatches(); showScreen('r1', 3, 4);
+      save(); renderMatches(); buildJobsFromStars(); renderJobs(); showScreen('r1', 2, 2);
     });
     document.querySelectorAll('[data-r1-back]').forEach(function (b) {
-      b.addEventListener('click', function () { showScreen('r1', parseInt(b.getAttribute('data-r1-back'), 10), 4); });
+      b.addEventListener('click', function () { showScreen('r1', parseInt(b.getAttribute('data-r1-back'), 10), 2); });
     });
     $('r1-matches').addEventListener('click', function (e) {
       var b = e.target.closest('[data-star-group]'); if (!b) return;
       var g = b.getAttribute('data-star-group');
       var i = session.starred.indexOf(g);
       if (i === -1) session.starred.push(g); else session.starred.splice(i, 1);
-      save(); renderMatches();
+      collectJobs(); buildJobsFromStars(); save(); renderMatches(); renderJobs();
     });
-    $('r1s3-next').addEventListener('click', function () {
-      buildJobsFromStars(); save(); renderJobs(); showScreen('r1', 4, 4);
-    });
-    $('r1s4-done').addEventListener('click', function () {
+    $('r1s2-done').addEventListener('click', function () {
       collectJobs(); session.room1Done = true; save(); openRoom(2);
     });
 
-    /* Room 2 */
+    /* Room 2 — three screens: design, output + approval, blueprint */
     $('r2s1-next').addEventListener('click', function () {
       if (!$('r2-job-custom').value.trim() && !document.querySelector('input[name=r2job]:checked')) {
         window.alert('Pick a job, or type your own.'); return;
       }
-      collectBlueprint(); save(); renderR2Inputs(); showScreen('r2', 2, 6);
-    });
-    $('r2s2-next').addEventListener('click', function () {
-      collectBlueprint(); save();
-      dynList($('r2-steps'), (session.blueprint.steps || []), 3, 'Step');
-      showScreen('r2', 3, 6);
+      collectBlueprint(); save(); showScreen('r2', 2, 3);
     });
     $('r2-add-step').addEventListener('click', function () {
       var vals = readDyn($('r2-steps'));
@@ -811,33 +765,22 @@
       vals.splice(parseInt(b.getAttribute('data-remove'), 10), 1);
       dynList($('r2-steps'), vals.length ? vals : [''], Math.max(vals.length, 1), 'Step');
     });
-    $('r2s3-next').addEventListener('click', function () {
-      collectBlueprint(); save(); showScreen('r2', 4, 6);
-    });
-    $('r2s4-next').addEventListener('click', function () {
-      collectBlueprint(); save(); renderApprovals(); showScreen('r2', 5, 6);
-    });
-    $('r2s5-next').addEventListener('click', function () {
+    $('r2s2-next').addEventListener('click', function () {
       collectBlueprint(); save();
       $('r2-blueprint').innerHTML = blueprintHTML(session.blueprint);
-      showScreen('r2', 6, 6);
+      showScreen('r2', 3, 3);
     });
     document.querySelectorAll('[data-r2-back]').forEach(function (b) {
-      b.addEventListener('click', function () { showScreen('r2', parseInt(b.getAttribute('data-r2-back'), 10), 6); });
+      b.addEventListener('click', function () { showScreen('r2', parseInt(b.getAttribute('data-r2-back'), 10), 3); });
     });
-    $('r2s6-done').addEventListener('click', function () {
+    $('r2s3-done').addEventListener('click', function () {
       session.room2Done = true; save(); openRoom(3);
     });
 
-    /* Room 3 */
+    /* Room 3 — three screens: trigger + actions, limits + the one number, plan */
     $('r3s1-next').addEventListener('click', function () {
       if (!session.blueprint || !session.blueprint.jobTitle) { window.alert('Design your first agent in Room 2 first.'); return; }
-      save(); renderTriggers(); showScreen('r3', 2, 6);
-    });
-    $('r3s2-next').addEventListener('click', function () {
-      collectPlan(); save();
-      dynList($('r3-actions'), (session.plan.actions || []), 3, 'Action');
-      showScreen('r3', 3, 6);
+      collectPlan(); save(); renderTriggers(); showScreen('r3', 2, 3);
     });
     $('r3-add-action').addEventListener('click', function () {
       var vals = readDyn($('r3-actions'));
@@ -850,37 +793,30 @@
       vals.splice(parseInt(b.getAttribute('data-remove'), 10), 1);
       dynList($('r3-actions'), vals.length ? vals : [''], Math.max(vals.length, 1), 'Action');
     });
-    $('r3s3-next').addEventListener('click', function () {
-      collectPlan(); save(); renderNever(); showScreen('r3', 4, 6);
-    });
     $('r3-never-add-btn').addEventListener('click', function () {
       var v = $('r3-never-add').value.trim(); if (!v) return;
       collectPlan(); $('r3-never-add').value = '';
       renderNever(); save();
     });
-    $('r3s4-next').addEventListener('click', function () {
-      collectPlan(); save(); showScreen('r3', 5, 6);
-    });
-    $('r3s5-next').addEventListener('click', function () {
+    $('r3s2-next').addEventListener('click', function () {
       collectPlan(); save();
       $('r3-plan').innerHTML = planHTML(session.plan);
-      showScreen('r3', 6, 6);
+      showScreen('r3', 3, 3);
     });
     document.querySelectorAll('[data-r3-back]').forEach(function (b) {
-      b.addEventListener('click', function () { showScreen('r3', parseInt(b.getAttribute('data-r3-back'), 10), 6); });
+      b.addEventListener('click', function () { showScreen('r3', parseInt(b.getAttribute('data-r3-back'), 10), 3); });
     });
-    $('r3s6-done').addEventListener('click', function () {
+    $('r3s3-done').addEventListener('click', function () {
       session.room3Done = true; save(); renderReport(); showPage('page-report');
     });
   }
 
   function openRoom(n) {
     if (n === 1) {
-      $('biz-name').value = session.businessName || '';
       $('biz-industry').value = session.industry || '';
       $('biz-specialty').value = session.specialty || '';
       renderIndustryChips(); renderFunctions();
-      showPage('page-room1'); showScreen('r1', 1, 4);
+      showPage('page-room1'); showScreen('r1', 1, 2);
     } else if (n === 2) {
       renderR2Jobs(); renderR2Inputs();
       if (session.blueprint) {
@@ -896,9 +832,9 @@
         $('r2-output').value = ''; $('r2-good').value = ''; $('r2-approver').value = '';
         renderApprovals();
       }
-      showPage('page-room2'); showScreen('r2', 1, 6);
+      showPage('page-room2'); showScreen('r2', 1, 3);
     } else if (n === 3) {
-      renderR3Pick(); renderTriggers();
+      renderTriggers();
       var p = session.plan || {};
       $('r3-trigger-text').value = p.trigger || '';
       dynList($('r3-actions'), p.actions || [], 3, 'Action');
@@ -911,13 +847,12 @@
       $('r3-review').value = p.reviewDate || '';
       $('r3-stop').value = p.stopRule || '';
       renderNever();
-      showPage('page-room3'); showScreen('r3', 1, 6);
+      showPage('page-room3'); showScreen('r3', 1, 3);
     }
   }
 
   function renderAll() {
     updateStatuses();
-    $('biz-name').value = session.businessName || '';
     $('biz-industry').value = session.industry || '';
     $('biz-specialty').value = session.specialty || '';
     renderIndustryChips(); renderFunctions();
